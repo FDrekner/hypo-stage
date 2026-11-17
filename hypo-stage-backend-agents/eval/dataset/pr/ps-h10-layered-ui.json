@@ -1,0 +1,55 @@
+{
+  "id": "ps-h10-layered-ui",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H10 (layered guideline: interface components use model classes, checked in code review). A guideline does not own the Fig. 1 change, so a reassessment is acceptable, not required; H05 (old/new format) is a plausible second link. Synthetic input.",
+  "input": {
+    "number": 26,
+    "merged": true,
+    "title": "Process screen reads through the model layer instead of querying tables",
+    "body": "Code review follow-up: the process detail screen queried the legacy and new tables directly. It now uses the Process model, which hides whether a record is in the old or the new format, so the same screen shows and edits both.",
+    "files": [
+      {
+        "filename": "app/screens/process-detail/index.tsx",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-  const row = await db.raw('SELECT * FROM TB_PROCESSO WHERE CD_PROC = ?', [id]);\n+  const process = await Process.find(id); // old or new format"
+      },
+      {
+        "filename": "app/screens/process-detail/save.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-  await db('processes').update(values);\n+  await Process.save(values);"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H10"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H10",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H10",
+        "kind": "planning_progress",
+        "planning": "PS-H10-P1",
+        "effect": "advances"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "PS-H05",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H10",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

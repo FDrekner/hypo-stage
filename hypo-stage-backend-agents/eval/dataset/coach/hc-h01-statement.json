@@ -1,0 +1,17 @@
+{
+  "id": "hc-h01-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H01 (Kotlin/JOOQ/Spring template readiness). Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "The Kotlin + JOOQ + Spring service template is ready to scale for use in regulated financial product services, replacing a legacy functional-language stack.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Performance",
+      "Reliability",
+      "Maintainability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ps-h03-availability-dashboard",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H03 (\"confirmed by the successful implementation\"); Fig. 1 (S3 Low/Medium -> S4 Low/Low). Label corrected (R3, confirming event): Appendix III reports this hypothesis as confirmed by the successful implementation, which this event completes, and Fig. 1 shows both levels at Low after it; uncertainty was already Low and the sources name no impact-reducing action, so no level change is attributed to this event. Only impact moves in this step, so no level change remains required and a reassessment is acceptable. Required reassessment was {\"impactDirection\": \"down\", \"impact\": \"Low\"}. Synthetic input.",
+  "hypotheses": {
+    "PS-H03": {
+      "uncertainty": "Low",
+      "impact": "Medium"
+    }
+  },
+  "input": {
+    "number": 44,
+    "merged": true,
+    "title": "External systems availability panel and notification of the responsible person",
+    "body": "Replicates the health-check structure for all external systems, adds a panel showing each system's availability, and notifies the responsible person by e-mail when interoperability fails. Users no longer need to report outages.",
+    "files": [
+      {
+        "filename": "monitoring/systems.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-export const systems = [{ id: 'tax-registry', healthUrl: env.TAX_REGISTRY_HEALTH }];\n+export const systems = loadExternalSystems(); // 7 systems, each with an owner"
+      },
+      {
+        "filename": "app/screens/availability-panel/index.tsx",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const AvailabilityPanel = () => <Table rows={useSystemStatus()} columns={['System', 'Status', 'Last failure']} />;"
+      },
+      {
+        "filename": "monitoring/notify.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const notifyOwner = (system: ExternalSystem) => mail.send(system.owner, `${system.name} is unavailable`);"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H03"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H03",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H03",
+        "kind": "planning_progress",
+        "planning": "PS-H03-P2",
+        "effect": "completes"
+      },
+      {
+        "hypothesis": "PS-H03",
+        "kind": "status_change",
+        "status": "Validated"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "PS-H03",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hc-h05-as-other",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H05 (Credit-bureau context-agnostic restructuring). Rewrite of HC-H05 into a other; written for the evaluation.",
+  "patterns": [
+    "B3"
+  ],
+  "input": {
+    "statement": "Credit-bureau integrations.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Interoperability",
+      "Extensibility",
+      "Reusability"
+    ]
+  },
+  "expected": {
+    "classification": "other",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

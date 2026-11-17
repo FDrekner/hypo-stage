@@ -1,0 +1,54 @@
+{
+  "id": "hc-h09-offset-runbook",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.3, HC-H09-P1 (runbook for reprocessing by offset with minimal tooling). Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "number": 301,
+    "merged": true,
+    "title": "Runbook and script for reprocessing by offset",
+    "body": "Documents how to reprocess a consumer group from the original topic's offset (find the offset from the DLT record headers, pause, reset, resume) and adds a small script that does the reset safely.",
+    "files": [
+      {
+        "filename": "docs/streaming/runbooks/reprocess-by-offset.md",
+        "status": "added",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "+1. Read `x-original-offset` from the DLT record\n+2. Pause the consumer group\n+3. `reset-offset.sh <group> <topic> <partition> <offset>`\n+4. Resume and watch lag"
+      },
+      {
+        "filename": "tools/reset-offset.sh",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+kafka-consumer-groups --bootstrap-server \"$BROKERS\" --group \"$1\" --topic \"$2:$3\" --reset-offsets --to-offset \"$4\" --execute"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H09"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H09",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H09",
+        "kind": "planning_progress",
+        "planning": "HC-H09-P1",
+        "effect": "completes"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H09",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

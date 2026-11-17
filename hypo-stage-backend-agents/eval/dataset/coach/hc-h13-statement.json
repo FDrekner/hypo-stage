@@ -1,0 +1,18 @@
+{
+  "id": "hc-h13-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H13 (Payload immutability before re-enqueueing). Registered as a hypothesis by the team.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "Allowing fixes by mutating the payload before re-enqueueing increases consistency violations and makes traceability and auditing harder.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Auditability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

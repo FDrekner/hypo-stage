@@ -1,0 +1,19 @@
+{
+  "id": "hc-h03",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H03 (Decouple eng. logs from security/compliance audit). Reference: the team's plans (hidden from the model).",
+  "patterns": [
+    "B2"
+  ],
+  "input": {
+    "hypothesis": "HC-H03"
+  },
+  "expected": {
+    "actionTypes": [
+      "Spike",
+      "Modularization",
+      "Modularization"
+    ]
+  }
+}

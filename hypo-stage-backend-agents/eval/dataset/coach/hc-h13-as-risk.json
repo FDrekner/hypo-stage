@@ -1,0 +1,20 @@
+{
+  "id": "hc-h13-as-risk",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H13 (Payload immutability before re-enqueueing). Rewrite of HC-H13 into a risk; written for the evaluation.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "Editing payloads before re-enqueueing could cause problems.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Auditability"
+    ]
+  },
+  "expected": {
+    "classification": "risk",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

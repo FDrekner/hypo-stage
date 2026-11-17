@@ -1,0 +1,19 @@
+{
+  "id": "hc-h10-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H10 (Synchronous retry for transient consumer failures). Registered as a hypothesis by the team.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "For short-lived transient failures, limited synchronous retry on the consumer thread preserves per-partition ordering better and with lower overall complexity than asynchronous retry on a separate queue.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Interoperability",
+      "Performance"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

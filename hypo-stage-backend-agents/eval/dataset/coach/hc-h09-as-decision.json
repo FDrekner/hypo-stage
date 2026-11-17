@@ -1,0 +1,21 @@
+{
+  "id": "hc-h09-as-decision",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H09 (DLT for audit vs. offset-based replay). Rewrite of HC-H09 into a decision; written for the evaluation.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "We will use the Dead-Letter Topic only for auditing; reprocessing is done from the original offset.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Auditability",
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "decision",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

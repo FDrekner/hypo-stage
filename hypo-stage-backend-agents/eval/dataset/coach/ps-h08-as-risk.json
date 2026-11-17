@@ -1,0 +1,17 @@
+{
+  "id": "ps-h08-as-risk",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H08. Rewrite of PS-H08 into a risk; written for the evaluation.",
+  "input": {
+    "statement": "Critical bugs could make the core features unavailable in production.",
+    "sourceType": "Other",
+    "qualityAttributes": [
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "risk",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

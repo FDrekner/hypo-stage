@@ -1,0 +1,51 @@
+{
+  "id": "ps-h05-conversion-partial",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H05 (access the old tables and convert inside the application, first for part of the data); Fig. 1 (S1 High/High -> S2 Medium/High). Synthetic input.",
+  "input": {
+    "number": 18,
+    "merged": true,
+    "title": "Read legacy process tables and convert them to the new model (process records only)",
+    "body": "First part of the old-format compatibility: a repository that reads the legacy process tables and converts rows to the new domain model inside the application. Only process records for now; parties and documents come later.",
+    "files": [
+      {
+        "filename": "legacy/process_repository.ts",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+export class LegacyProcessRepository {\n+  async find(id: string) { return toNewModel(await legacyDb('TB_PROCESSO').where({ CD_PROC: id }).first()); }\n+}"
+      },
+      {
+        "filename": "legacy/convert.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const toNewModel = (row: LegacyRow): Process => ({ id: row.CD_PROC, subject: row.DS_ASSUNTO.trim(), openedAt: parseLegacyDate(row.DT_ABERT) });"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H05"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H05",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H05",
+        "kind": "planning_progress",
+        "planning": "PS-H05-P1",
+        "effect": "advances"
+      },
+      {
+        "hypothesis": "PS-H05",
+        "kind": "reassessment",
+        "uncertainty": "Medium",
+        "impactDirection": "same"
+      }
+    ]
+  }
+}

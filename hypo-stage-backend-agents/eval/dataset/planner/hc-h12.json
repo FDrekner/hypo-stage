@@ -1,0 +1,18 @@
+{
+  "id": "hc-h12",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H12 (Error classification before retry). Reference: the team's plans (hidden from the model).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "hypothesis": "HC-H12"
+  },
+  "expected": {
+    "actionTypes": [
+      "Guideline",
+      "Analytics"
+    ]
+  }
+}

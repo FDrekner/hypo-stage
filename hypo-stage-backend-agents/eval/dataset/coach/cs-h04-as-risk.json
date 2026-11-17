@@ -1,0 +1,17 @@
+{
+  "id": "cs-h04-as-risk",
+  "feature": "coach",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Dynamic Creation of Virtual Machines', p. 12. Rewrite of CS-H04 into a risk; written for the evaluation.",
+  "input": {
+    "statement": "The servers may become overloaded as customers create more tests.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Scalability"
+    ]
+  },
+  "expected": {
+    "classification": "risk",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

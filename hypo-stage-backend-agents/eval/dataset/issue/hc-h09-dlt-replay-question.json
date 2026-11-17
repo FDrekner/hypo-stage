@@ -1,0 +1,38 @@
+{
+  "id": "hc-h09-dlt-replay-question",
+  "feature": "issue",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2 H09 (DLT for audit and diagnosis; reprocess from the original offset). A question about re-enqueueing from the DLT is related, but it is not evidence either way, so `evidence` is not labeled. Synthetic input.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 405,
+          "title": "How do we replay messages that went to the DLT?",
+          "body": "We have ~300 messages in orders-dlt after yesterday's outage. Is it OK to just re-enqueue them from the DLT into the main topic, or is there a recommended way?",
+          "labels": [
+            "question"
+          ],
+          "createdAt": "2026-05-12T10:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H09"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H09",
+        "kind": "link"
+      }
+    ],
+    "classifications": {
+      "405": "question"
+    }
+  }
+}

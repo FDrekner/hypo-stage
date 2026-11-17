@@ -1,0 +1,41 @@
+{
+  "id": "cs-h01-maintenance-outage",
+  "feature": "issue",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, \"Application Availability\", p. 10 (availability monitored through unavailability reports; the lack of redundancy can cause problems). An outage caused by single-instance maintenance supports the hypothesis: the evidence type is judged against the statement as written, which says the missing redundancy can hurt availability, not against its Very Low uncertainty and Low impact (rule R6). The report is the very signal plan CS-H01-P1 watches for. Not trigger_fired: CS-H01-P2 waits for a number of new customers, which the issue does not describe. No evidence_alert is required, since a single issue stays below the alert threshold. Confirmed after the blind label review, which proposed contradicts; label unchanged. Synthetic input.",
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 70,
+          "title": "Platform unavailable for 25 minutes during database upgrade",
+          "body": "Customer ACME reported their scheduled test runs failed between 02:00 and 02:25. That was the database upgrade window; with a single database instance the platform was down the whole time.",
+          "labels": [
+            "customer-report"
+          ],
+          "createdAt": "2024-02-20T09:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "CS-H01"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "CS-H01",
+        "kind": "link"
+      }
+    ],
+    "evidence": [
+      {
+        "hypothesis": "CS-H01",
+        "evidenceType": "supports"
+      }
+    ],
+    "classifications": {
+      "70": "bug"
+    }
+  }
+}

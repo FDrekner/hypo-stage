@@ -1,0 +1,51 @@
+{
+  "id": "ps-h02-sso-spike",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H02; Fig. 1 (S1 High/Very High -> S2 Medium/High). The spike showed the built-in components could integrate with the protocol; the hypothesis was postponed and accepted only when the feature was integrated, so Validated is unlisted. Synthetic input.",
+  "input": {
+    "number": 15,
+    "merged": true,
+    "title": "Spike: integrate the platform login components with the government SSO",
+    "body": "Architectural spike. Configures the platform's built-in authentication component against the government single sign-on sandbox and documents what works.\n\nFindings: the OpenID Connect flow works with the built-in component after a custom claim mapping; logout propagation still needs a workaround. Not wired into any screen yet.",
+    "files": [
+      {
+        "filename": "spikes/sso/oidc-config.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+{ \"issuer\": \"https://sso.sandbox.gov/\", \"clientId\": \"propsep-spike\", \"claims\": { \"cpf\": \"sub\" } }"
+      },
+      {
+        "filename": "spikes/sso/FINDINGS.md",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "patch": "+- Login with built-in component: OK (custom claim mapping for the national ID)\n+- Logout propagation: not supported natively, needs a front-channel workaround"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H02"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H02",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H02",
+        "kind": "planning_progress",
+        "planning": "PS-H02-P1",
+        "effect": "completes"
+      },
+      {
+        "hypothesis": "PS-H02",
+        "kind": "reassessment",
+        "uncertainty": "Medium",
+        "impact": "High"
+      }
+    ]
+  }
+}

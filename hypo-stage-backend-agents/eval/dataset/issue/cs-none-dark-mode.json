@@ -1,0 +1,28 @@
+{
+  "id": "cs-none-dark-mode",
+  "feature": "issue",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024 (system scope). Negative. Synthetic input.",
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 79,
+          "title": "Dark mode for the dashboard",
+          "body": "Would be nice to have a dark theme for the results dashboard.",
+          "labels": [
+            "enhancement"
+          ],
+          "createdAt": "2024-06-01T12:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [],
+    "evidence": [],
+    "classifications": {
+      "79": "improvement"
+    }
+  }
+}

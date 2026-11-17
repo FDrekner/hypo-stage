@@ -1,0 +1,16 @@
+{
+  "id": "ps-h02-as-requirement",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H02. Rewrite of PS-H02 into a requirement; written for the evaluation. Label fix 2026-11-19: falsifiable unset (testable requirement, not clear-cut).",
+  "input": {
+    "statement": "Users must log in through the government single sign-on.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Security"
+    ]
+  },
+  "expected": {
+    "classification": "requirement",
+    "verdict": "needs_work"
+  }
+}

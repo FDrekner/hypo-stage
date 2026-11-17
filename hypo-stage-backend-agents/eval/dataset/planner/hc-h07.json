@@ -1,0 +1,22 @@
+{
+  "id": "hc-h07",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H07 (Blob ownership transfer across service domains). Reference: the team's plans (hidden from the model). Notes overridden to null: they describe this hypothesis's own plan.",
+  "patterns": [
+    "B5"
+  ],
+  "hypotheses": {
+    "HC-H07": {
+      "notes": null
+    }
+  },
+  "input": {
+    "hypothesis": "HC-H07"
+  },
+  "expected": {
+    "actionTypes": [
+      "Spike"
+    ]
+  }
+}

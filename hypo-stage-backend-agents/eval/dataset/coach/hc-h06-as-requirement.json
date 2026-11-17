@@ -1,0 +1,21 @@
+{
+  "id": "hc-h06-as-requirement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H06 (Billing aggregation chunked keyset pagination). Rewrite of HC-H06 into a requirement; written for the evaluation. Label fix 2026-11-19: falsifiable unset (testable requirement, not clear-cut).",
+  "patterns": [
+    "B4"
+  ],
+  "input": {
+    "statement": "The billing aggregation worker must process millions of records per run.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Performance",
+      "Reliability",
+      "Scalability"
+    ]
+  },
+  "expected": {
+    "classification": "requirement",
+    "verdict": "needs_work"
+  }
+}

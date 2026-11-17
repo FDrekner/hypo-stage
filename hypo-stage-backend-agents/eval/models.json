@@ -1,0 +1,108 @@
+[
+  {
+    "key": "mock",
+    "provider": "ollama",
+    "modelId": "mock",
+    "mock": true,
+    "note": "Scripted model, no network. Tests the harness only; its results mean nothing."
+  },
+  {
+    "key": "claude-sonnet",
+    "provider": "anthropic",
+    "modelId": "claude-sonnet-5-5",
+    "price": {
+      "inputPerMTok": 2.0,
+      "outputPerMTok": 10.0
+    },
+    "note": "Claude Sonnet 5.5, list price as of 2026-11; check before the final runs."
+  },
+  {
+    "key": "claude-haiku",
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "price": {
+      "inputPerMTok": 0.1,
+      "outputPerMTok": 0.5
+    },
+    "note": "Claude Haiku 5.5, list price for prompts up to 100K tokens (higher above), as of 2026-11."
+  },
+  {
+    "key": "claude-opus",
+    "provider": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "price": {
+      "inputPerMTok": 4.0,
+      "outputPerMTok": 20.0
+    },
+    "note": "Claude Opus 5.5, list price as of 2026-11."
+  },
+  {
+    "key": "gpt",
+    "provider": "openai",
+    "modelId": "gpt-5-mini",
+    "price": {
+      "inputPerMTok": null,
+      "outputPerMTok": null
+    },
+    "note": "Same id as app-config.example.yaml; prefer a dated snapshot id for the final runs."
+  },
+  {
+    "key": "gemini-flash",
+    "provider": "google",
+    "modelId": "gemini-2.5-flash-lite",
+    "requestsPerMinute": 10,
+    "price": {
+      "inputPerMTok": null,
+      "outputPerMTok": null
+    }
+  },
+  {
+    "key": "gemini-3.1-flash-lite",
+    "provider": "google",
+    "modelId": "gemini-3.1-flash-lite",
+    "requestsPerMinute": 10,
+    "price": {
+      "inputPerMTok": null,
+      "outputPerMTok": null
+    },
+    "note": "Run on the free tier (~500 requests/day). Fill in the paid price before the cost analysis."
+  },
+  {
+    "key": "local-qwen",
+    "provider": "ollama",
+    "modelId": "qwen2.5:7b",
+    "maxInputChars": 12000,
+    "concurrency": 1,
+    "price": {
+      "inputPerMTok": 0,
+      "outputPerMTok": 0
+    },
+    "note": "Local model: cost is 0; report the hardware with the results."
+  },
+  {
+    "key": "nemotron-super",
+    "provider": "ollama",
+    "modelId": "nvidia/nemotron-3.5-super-vl:free",
+    "maxInputChars": 60000,
+    "concurrency": 2,
+    "requestsPerMinute": 20,
+    "price": {
+      "inputPerMTok": 0.15,
+      "outputPerMTok": 0.47
+    },
+    "note": "Served by OpenRouter through the OpenAI-compatible ollama provider: set OLLAMA_BASE_URL=https://openrouter.ai/api/v1 and OLLAMA_API_KEY, and do not pass an app-config with ollama.baseUrl (config wins over env). Run on the free variant; price is the paid variant's OpenRouter list price as of 2026-11-22, so the cost column shows what the run would cost on the paid variant. Check requestsPerMinute against the account's free-tier limit."
+  },
+  {
+    "key": "nemotron-lightning",
+    "provider": "ollama",
+    "modelId": "nvidia/nemotron-3.5-lightning:free",
+    "maxInputChars": 60000,
+    "concurrency": 2,
+    "requestsPerMinute": 20,
+    "price": {
+      "inputPerMTok": null,
+      "outputPerMTok": null
+    },
+    "note": "Weak tier: NVIDIA Nemotron 3.5 Lightning (30B MoE, 3B active, open weights), same family as nemotron-super. Free variant on OpenRouter (single endpoint: Nvidia), served through the OpenAI-compatible ollama provider, set up as for nemotron-super. OpenRouter lists no structured-output support for it, so the output relies on the schema in the prompt. Reasons by default; reasoning tokens count as output. Shares the account's daily free-request limit with nemotron-super."
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "id": "cs-h01-db-replica",
+  "feature": "pr",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, \"Application Availability\", p. 10 (some database redundancy was added for maintainability, improving availability as a side effect; no reassessment reported: the source is silent on levels). Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "input": {
+    "number": 61,
+    "merged": true,
+    "title": "Add a database replica to allow maintenance without downtime",
+    "body": "Adds a streaming replica of the main database so we can run maintenance (vacuum, upgrades) by switching over, instead of taking the platform down.",
+    "files": [
+      {
+        "filename": "infra/db/replica.tf",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+resource \"db_instance\" \"replica\" { replicate_source_db = db_instance.main.id }"
+      },
+      {
+        "filename": "docs/runbooks/db-maintenance.md",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+1. Promote the replica\n+2. Run maintenance on the old primary\n+3. Switch back"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "CS-H01"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "CS-H01",
+        "kind": "link"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "CS-H01",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

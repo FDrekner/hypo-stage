@@ -1,0 +1,27 @@
+{
+  "id": "example-pr-load-test",
+  "feature": "pr",
+  "corpus": "example",
+  "example": true,
+  "notes": "Merged PR that carries out the planned spike (EX-H01-P1). Illustrative labels: the link, the completion and a reassessment (any level) are required; Validated is acceptable because the Trigger plan EX-H01-P2 is still open.",
+  "input": {
+    "number": 41,
+    "merged": true,
+    "title": "Add k6 load test for checkout at 500 orders/min",
+    "body": "Runs the spike planned for the database capacity hypothesis. Result: p95 = 240 ms on one instance.",
+    "files": [
+      { "filename": "load/checkout.k6.js", "status": "added", "additions": 60, "patch": "+export const options = { scenarios: { sale: { rate: 500, timeUnit: '1m' } } };\n+export default () => http.post(`${BASE}/checkout`, order());" },
+      { "filename": "docs/load-test-results.md", "status": "added", "additions": 12, "patch": "+p95 latency at 500 orders/min: 240 ms (single PostgreSQL instance)" },
+      { "filename": "yarn.lock", "status": "modified", "additions": 120, "deletions": 4, "patch": "+k6 types" }
+    ]
+  },
+  "expected": {
+    "related": ["EX-H01"],
+    "suggestions": [
+      { "hypothesis": "EX-H01", "kind": "link" },
+      { "hypothesis": "EX-H01", "kind": "planning_progress", "planning": "EX-H01-P1", "effect": "completes" },
+      { "hypothesis": "EX-H01", "kind": "reassessment" }
+    ],
+    "acceptable": [{ "hypothesis": "EX-H01", "kind": "status_change", "status": "Validated" }]
+  }
+}

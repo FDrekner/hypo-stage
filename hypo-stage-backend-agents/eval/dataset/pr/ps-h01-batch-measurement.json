@@ -1,0 +1,55 @@
+{
+  "id": "ps-h01-batch-measurement",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H01; Fig. 1 (S1 High/High -> S2 Low/Low). The measurements with last year's data confirmed the hypothesis in sprint 1; the impact-reducing action (P2) was considered unnecessary. Label corrected (R3, confirming event): the article reports this hypothesis as confirmed by this event, and Fig. 1 shows both levels at Low after it; the article explains the uncertainty drop by the confirmation but names no impact-reducing action, so the impact drop is not attributed to this event. The uncertainty drop stays required: the source confirms the hypothesis with this event. The source adds that the impact-reducing action was considered unnecessary. Required reassessment was {\"uncertainty\": \"Low\", \"impact\": \"Low\"}; impact is now unconstrained. Synthetic input.",
+  "input": {
+    "number": 12,
+    "merged": true,
+    "title": "Measure batch processing throughput with last year's data and the client projection",
+    "body": "Loads last year's data set and the client's projection for this year into the staging database and measures the processing job on a single server.\n\nResult: a 1.2 GB batch processed in 48 s on one server (projection peak: 1 GB/min). Report in docs/benchmarks/batch-throughput.md.",
+    "files": [
+      {
+        "filename": "benchmarks/batch_throughput.py",
+        "status": "added",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "+def run(batch_path):\n+    start = time.monotonic()\n+    processor.process_batch(load(batch_path), server='single')\n+    return time.monotonic() - start"
+      },
+      {
+        "filename": "docs/benchmarks/batch-throughput.md",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+| Batch | Size | Servers | Time |\n+| last year (peak) | 1.2 GB | 1 | 48 s |\n+| projection 2025 (peak) | 1.0 GB | 1 | 41 s |"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H01"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H01",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H01",
+        "kind": "planning_progress",
+        "planning": "PS-H01-P1",
+        "effect": "completes"
+      },
+      {
+        "hypothesis": "PS-H01",
+        "kind": "reassessment",
+        "uncertainty": "Low"
+      },
+      {
+        "hypothesis": "PS-H01",
+        "kind": "status_change",
+        "status": "Validated"
+      }
+    ]
+  }
+}

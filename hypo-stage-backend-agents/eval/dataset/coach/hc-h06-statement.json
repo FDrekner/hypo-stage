@@ -1,0 +1,20 @@
+{
+  "id": "hc-h06-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H06 (Billing aggregation chunked keyset pagination). Registered as a hypothesis by the team.",
+  "patterns": [
+    "B4"
+  ],
+  "input": {
+    "statement": "Chunked keyset pagination with isolated repository-level transactions keeps memory strictly bounded by chunk size and prevents out-of-memory failures when aggregating millions of billing records.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Performance",
+      "Reliability",
+      "Scalability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

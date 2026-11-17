@@ -1,0 +1,14 @@
+{
+  "id": "ps-h09",
+  "feature": "planner",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H09. Reference: the team's plans (hidden from the model).",
+  "input": {
+    "hypothesis": "PS-H09"
+  },
+  "expected": {
+    "actionTypes": [
+      "Guideline"
+    ]
+  }
+}

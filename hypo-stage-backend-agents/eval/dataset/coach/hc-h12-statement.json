@@ -1,0 +1,19 @@
+{
+  "id": "hc-h12-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H12 (Error classification before retry). Registered as a hypothesis by the team.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "Classifying errors as recoverable vs. non-recoverable before applying retry reduces consumer lag and computational cost without worsening the successful processing rate.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Performance",
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

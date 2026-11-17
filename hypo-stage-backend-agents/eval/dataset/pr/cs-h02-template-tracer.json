@@ -1,0 +1,58 @@
+{
+  "id": "cs-h02-template-tracer",
+  "feature": "pr",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, \"Defining Tests Through User Interface\", p. 11 (tracer bullet: reusable test template integrated into the architecture; \"uncertainty and impact were reduced significantly\", no levels given, so only the direction is required). Synthetic input.",
+  "input": {
+    "number": 52,
+    "merged": true,
+    "title": "Parameterized test templates in the test execution component",
+    "body": "Introduces test templates: a template defines the steps of a test with parameters (URL, selectors, expected values) and the execution component instantiates it per customer application. First template: broken-link check.",
+    "files": [
+      {
+        "filename": "executor/templates/template.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export interface TestTemplate { id: string; params: ParamSpec[]; steps(p: Params): Step[] }"
+      },
+      {
+        "filename": "executor/templates/broken_links.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const brokenLinks: TestTemplate = { id: 'broken-links', params: [{ name: 'baseUrl' }], steps: p => crawl(p.baseUrl).map(checkStatus) };"
+      },
+      {
+        "filename": "executor/run.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-  const steps = test.steps;\n+  const steps = test.template ? templates[test.template].steps(test.params) : test.steps;"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "CS-H02"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "CS-H02",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "CS-H02",
+        "kind": "planning_progress",
+        "planning": "CS-H02-P1",
+        "effect": "completes"
+      },
+      {
+        "hypothesis": "CS-H02",
+        "kind": "reassessment",
+        "uncertaintyDirection": "down",
+        "impactDirection": "down"
+      }
+    ]
+  }
+}

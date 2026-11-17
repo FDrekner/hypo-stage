@@ -1,0 +1,20 @@
+{
+  "id": "hc-h05-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H05 (Credit-bureau context-agnostic restructuring). Registered as a hypothesis by the team.",
+  "patterns": [
+    "B3"
+  ],
+  "input": {
+    "statement": "Credit-bureau integrations can be decoupled from vertical-specific domain entities into context-agnostic middleware that accepts only each provider's minimum required data (e.g., national ID), reusable across domains without duplicated cost.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Interoperability",
+      "Extensibility",
+      "Reusability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

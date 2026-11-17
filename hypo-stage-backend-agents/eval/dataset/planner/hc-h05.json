@@ -1,0 +1,22 @@
+{
+  "id": "hc-h05",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H05 (Credit-bureau context-agnostic restructuring). Reference: the team's plans (hidden from the model). Notes overridden to null: they describe this hypothesis's own plan.",
+  "patterns": [
+    "B3"
+  ],
+  "hypotheses": {
+    "HC-H05": {
+      "notes": null
+    }
+  },
+  "input": {
+    "hypothesis": "HC-H05"
+  },
+  "expected": {
+    "actionTypes": [
+      "Spike"
+    ]
+  }
+}

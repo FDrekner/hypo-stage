@@ -1,0 +1,15 @@
+{
+  "id": "cs-h01",
+  "feature": "planner",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; levels and plans in 'Application Availability', p. 10. Reference: the team's plans (hidden from the model).",
+  "input": {
+    "hypothesis": "CS-H01"
+  },
+  "expected": {
+    "actionTypes": [
+      "Analytics",
+      "Trigger"
+    ]
+  }
+}

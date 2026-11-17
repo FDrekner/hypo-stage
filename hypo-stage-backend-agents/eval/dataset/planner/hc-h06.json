@@ -1,0 +1,22 @@
+{
+  "id": "hc-h06",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H06 (Billing aggregation chunked keyset pagination). Reference: the team's plans (hidden from the model). Notes overridden to null: they describe this hypothesis's own plan.",
+  "patterns": [
+    "B4"
+  ],
+  "hypotheses": {
+    "HC-H06": {
+      "notes": null
+    }
+  },
+  "input": {
+    "hypothesis": "HC-H06"
+  },
+  "expected": {
+    "actionTypes": [
+      "Other"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cs-h02-as-decision",
+  "feature": "coach",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Defining Tests Through User Interface', p. 11. Rewrite of CS-H02 into a decision; written for the evaluation.",
+  "input": {
+    "statement": "The team adopted test templates as the way to define tests for every customer.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Reusability"
+    ]
+  },
+  "expected": {
+    "classification": "decision",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

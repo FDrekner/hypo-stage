@@ -1,0 +1,494 @@
+{
+  "id": "hypostage-case-study",
+  "description": "Hypo-Stage case study: two teams (Product, Platform) of a Latin American financial-services technology organization registered 13 hypotheses in Hypo-Stage between 2026-02-11 and 2026-04-12. Transcribed from the thesis appendix as recorded at the end of observation (statuses included). Entity references are invented catalog names for the anonymized entities of Table B.1.",
+  "sources": [
+    "J. G. Lima Neto. Hypo-Stage: Tool-Supported Architectural Hypothesis Engineering in Professional Software Development Teams - A Case Study. MSc thesis, IME-USP, 2026 (CC BY 4.0). Appendix B.2 (hypothesis records) and B.3 (technical plans catalog)."
+  ],
+  "repository": "eval/hypostage-case-study",
+  "entityRefs": [
+    "component:default/kotlin-jooq-spring-service-template",
+    "component:default/jvm-platform-framework",
+    "component:default/secure-blob-storage-api",
+    "component:default/secure-blob-storage-worker",
+    "component:default/confidential-records-bureau-api",
+    "component:default/confidential-records-bureau-worker",
+    "component:default/billing-aggregation-worker",
+    "component:default/shared-streaming-platform"
+  ],
+  "hypotheses": [
+    {
+      "key": "HC-H01",
+      "statement": "The Kotlin + JOOQ + Spring service template is ready to scale for use in regulated financial product services, replacing a legacy functional-language stack.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Performance",
+        "Reliability",
+        "Maintainability"
+      ],
+      "uncertainty": "Very High",
+      "impact": "Very High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/kotlin-jooq-spring-service-template"
+      ],
+      "notes": "The organization intends to deprecate the legacy stack in that domain; the Kotlin + JOOQ + Spring template is the leading candidate to replace it.",
+      "plans": [],
+      "curation": {
+        "source": "Appendix B.2, H01 (Kotlin/JOOQ/Spring template readiness)",
+        "team": "Product",
+        "registered": "2026-03-18"
+      }
+    },
+    {
+      "key": "HC-H02",
+      "statement": "Kafka should be exposed to application layers for direct use via the internal platform framework.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Configurability",
+        "Flexibility",
+        "Extensibility",
+        "Modifiability"
+      ],
+      "uncertainty": "Very Low",
+      "impact": "Medium",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/jvm-platform-framework"
+      ],
+      "notes": "Subject on hold; technical plans expected for the following quarter.",
+      "plans": [],
+      "curation": {
+        "source": "Appendix B.2, H02 (Kafka direct exposure via platform framework)",
+        "team": "Platform",
+        "registered": "2026-02-11"
+      }
+    },
+    {
+      "key": "HC-H03",
+      "statement": "Decouple engineering/observability logs from security/compliance auditing by evolving database logging toward a unified Request Logs capability on the internal platform framework.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Observability",
+        "Auditability"
+      ],
+      "uncertainty": "Medium",
+      "impact": "Very High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/jvm-platform-framework"
+      ],
+      "notes": "The platform framework must let applications derive full log context including database logs. It is expected to supersede a legacy audit library and satisfy organization-wide security audit requirements.",
+      "plans": [
+        {
+          "key": "HC-H03-P1",
+          "actionType": "Spike",
+          "targetDate": "2026-03-31",
+          "description": "Discover and implement default mapping of database transaction IDs into the Request Log structure within the internal framework so every request and application log entry carries database transaction IDs for correlation and audit trail without per-application integration.",
+          "expectedOutcome": "Request logs consistently include database transaction ID fields; applications using the framework obtain audit-ready context without custom wiring.",
+          "curation": {
+            "source": "Appendix B.3, TP-03-A",
+            "originalType": "Architectural Spike"
+          }
+        },
+        {
+          "key": "HC-H03-P2",
+          "actionType": "Modularization",
+          "targetDate": "2026-03-31",
+          "description": "Extend framework logging to worker modules so critical database transactions in workers log with the same context (transaction IDs, correlation) as request paths.",
+          "expectedOutcome": "Workers emit logs with database transaction IDs aligned with the Request Log infrastructure; audit coverage for asynchronous/background work.",
+          "curation": {
+            "source": "Appendix B.3, TP-03-B",
+            "originalType": "Modularization / Flexibility"
+          }
+        },
+        {
+          "key": "HC-H03-P3",
+          "actionType": "Modularization",
+          "targetDate": "2026-03-31",
+          "description": "Stream database transaction properties to the same log buckets and pipeline as Request and Application logs for a single audit/observability backbone.",
+          "expectedOutcome": "Database transaction properties follow the same ingestion and retention path as Request logs; no separate audit-only pipeline.",
+          "curation": {
+            "source": "Appendix B.3, TP-03-C",
+            "originalType": "Modularization / Flexibility"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H03 (Decouple eng. logs from security/compliance audit)",
+        "team": "Platform",
+        "registered": "2026-02-19",
+        "pattern": "B2"
+      }
+    },
+    {
+      "key": "HC-H04",
+      "statement": "The secure blob storage service must retain a reference to the data subject in its domain data so all sensitive blobs can be deleted when the user exercises their right to erasure under applicable privacy regulation.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Auditability",
+        "Usability"
+      ],
+      "uncertainty": "Medium",
+      "impact": "Very Low",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/secure-blob-storage-api",
+        "component:default/secure-blob-storage-worker"
+      ],
+      "notes": "Concern raised in an internal RFC about fully erasing user sensitive data, including binary objects.",
+      "plans": [],
+      "curation": {
+        "source": "Appendix B.2, H04 (Blob storage GDPR right-to-erasure)",
+        "team": "Product",
+        "registered": "2026-03-18",
+        "pattern": "B2"
+      }
+    },
+    {
+      "key": "HC-H05",
+      "statement": "Credit-bureau integrations can be decoupled from vertical-specific domain entities into context-agnostic middleware that accepts only each provider's minimum required data (e.g., national ID), reusable across domains without duplicated cost.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Interoperability",
+        "Extensibility",
+        "Reusability"
+      ],
+      "uncertainty": "High",
+      "impact": "Very High",
+      "status": "In Review",
+      "entityRefs": [
+        "component:default/confidential-records-bureau-api",
+        "component:default/confidential-records-bureau-worker"
+      ],
+      "notes": "Discovery focused on: (1) dependency matrix - current vs. real dependency per integration; (2) agnostic interface - contract without domain concepts, only minimal identifiers and bureau outputs; (3) migration plan - which flows can isolate immediately vs. requiring deeper business-logic refactors.",
+      "plans": [
+        {
+          "key": "HC-H05-P1",
+          "actionType": "Spike",
+          "description": "Structured discovery covering: (1) dependency matrix (current vs. real dependencies per integration); (2) agnostic interface proposal (contract free of domain concepts, accepting only minimal provider identifiers and bureau outputs); (3) migration sequencing (which flows can isolate immediately vs. requiring deeper business-logic refactors).",
+          "expectedOutcome": "A prioritized plan for context-agnostic restructuring and a draft interface contract.",
+          "curation": {
+            "source": "Appendix B.3, TP-05-A",
+            "originalType": "Discovery (target date: ongoing)"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H05 (Credit-bureau context-agnostic restructuring)",
+        "team": "Product",
+        "registered": "2026-03-18",
+        "plannerLeak": "The notes describe this hypothesis's own plan; planner fixtures must override notes to null.",
+        "pattern": "B3"
+      }
+    },
+    {
+      "key": "HC-H06",
+      "statement": "Chunked keyset pagination with isolated repository-level transactions keeps memory strictly bounded by chunk size and prevents out-of-memory failures when aggregating millions of billing records.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Performance",
+        "Reliability",
+        "Scalability"
+      ],
+      "uncertainty": "Very Low",
+      "impact": "Very High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/billing-aggregation-worker"
+      ],
+      "notes": "Validated with a capacity/volume test at 5x production scale (45M rows total, 1.5M rows/month). Profiling showed JPA streams can cause first-level cache growth; chunking scopes transactions (~10k rows) so the garbage collector can reclaim memory (sawtooth heap pattern). Composite index on (billing_year_month, status, id).",
+      "plans": [
+        {
+          "key": "HC-H06-P1",
+          "actionType": "Other",
+          "targetDate": "2026-03-13",
+          "description": "Implement the billing aggregation worker with chunked keyset pagination using a LIMIT loop with id > :lastProcessedId; avoid broad @Transactional so the Hibernate first-level cache clears per chunk; add composite index on (billing_year_month, status, id).",
+          "expectedOutcome": "Process 300k+ rows/month safely without out-of-memory failures; stable sawtooth heap profile; healthy database CPU/I/O via index scans.",
+          "curation": {
+            "source": "Appendix B.3, TP-06-A",
+            "originalType": "Implementation (Other)"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H06 (Billing aggregation chunked keyset pagination)",
+        "team": "Product",
+        "registered": "2026-02-24",
+        "plannerLeak": "The notes describe this hypothesis's own plan; planner fixtures must override notes to null.",
+        "pattern": "B4"
+      }
+    },
+    {
+      "key": "HC-H07",
+      "statement": "Secure blob storage must support transferring blob ownership across service domains so blobs can move from one owning service to another.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Scalability",
+        "Usability",
+        "Configurability",
+        "Flexibility"
+      ],
+      "uncertainty": "Very Low",
+      "impact": "Very High",
+      "status": "Validated",
+      "entityRefs": [
+        "component:default/secure-blob-storage-api",
+        "component:default/secure-blob-storage-worker"
+      ],
+      "notes": "Validated through a technical discovery spike that defined the transfer capability and produced a prioritized implementation backlog.",
+      "plans": [
+        {
+          "key": "HC-H07-P1",
+          "actionType": "Spike",
+          "targetDate": "2026-04-30",
+          "description": "Technical discovery to define the transfer capability on the blob storage API.",
+          "expectedOutcome": "A backlog for implementing the ownership transfer feature.",
+          "curation": {
+            "source": "Appendix B.3, TP-07-A",
+            "originalType": "Architectural Spike"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H07 (Blob ownership transfer across service domains)",
+        "team": "Product",
+        "registered": "2026-04-07",
+        "plannerLeak": "The notes describe this hypothesis's own plan; planner fixtures must override notes to null.",
+        "remarks": "Validated by actions taken before the observation window; plan registered afterwards (thesis section 5.3.5). Status Validated is closed: PR and issue fixtures targeting it must override status.",
+        "pattern": "B5"
+      }
+    },
+    {
+      "key": "HC-H08",
+      "statement": "Secure blob storage must support sharing a blob across multiple clients so the same object can be read from different domain services.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Security",
+        "Usability",
+        "Interoperability",
+        "Extensibility"
+      ],
+      "uncertainty": "Very Low",
+      "impact": "Very High",
+      "status": "Validated",
+      "entityRefs": [
+        "component:default/secure-blob-storage-api"
+      ],
+      "notes": "Example: a customer-facing channel receives documents later routed to support tooling; support needs read access in chat history without breaking vault invariants.",
+      "plans": [
+        {
+          "key": "HC-H08-P1",
+          "actionType": "Guideline",
+          "targetDate": "2026-04-06",
+          "description": "Alignment session on cross-domain sharing and transfers so that long-lived access (e.g., messaging history) does not require definitive ownership by every consumer.",
+          "expectedOutcome": "A governance decision enabling prioritization of sharing and transfer implementation work.",
+          "curation": {
+            "source": "Appendix B.3, TP-08-A",
+            "originalType": "Guideline Implementation"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H08 (Blob cross-client sharing governance)",
+        "team": "Product",
+        "registered": "2026-03-18",
+        "remarks": "Validated before the observation window; plan registered afterwards. Status Validated is closed: PR and issue fixtures targeting it must override status.",
+        "pattern": "B5"
+      }
+    },
+    {
+      "key": "HC-H09",
+      "statement": "Using the Dead-Letter Topic (DLT) only for auditing and diagnosis, and reprocessing from the original topic's offset, preserves consistency and auditability better than re-enqueueing messages from the DLT.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Auditability",
+        "Reliability"
+      ],
+      "uncertainty": "Medium",
+      "impact": "Very High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/shared-streaming-platform"
+      ],
+      "notes": "How to falsify: controlled replay from the DLT without mutating the event must be proven safer, simpler, and more auditable than replay by offset.",
+      "plans": [
+        {
+          "key": "HC-H09-P1",
+          "actionType": "Guideline",
+          "targetDate": "2026-06-30",
+          "description": "Produce a runbook for reprocessing by offset with minimal tooling for controlled replay.",
+          "expectedOutcome": "Documentation of how to reprocess by offset with minimal tooling.",
+          "curation": {
+            "source": "Appendix B.3, TP-09-A",
+            "originalType": "Guideline Implementation"
+          }
+        },
+        {
+          "key": "HC-H09-P2",
+          "actionType": "Experiment",
+          "targetDate": "2026-06-30",
+          "description": "Operational exercise with a simulated incident.",
+          "expectedOutcome": "Measure MTTR, duplicate rate, and divergence between the original event and the final state.",
+          "curation": {
+            "source": "Appendix B.3, TP-09-B"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H09 (DLT for audit vs. offset-based replay)",
+        "team": "Platform",
+        "registered": "2026-04-12",
+        "pattern": "B1"
+      }
+    },
+    {
+      "key": "HC-H10",
+      "statement": "For short-lived transient failures, limited synchronous retry on the consumer thread preserves per-partition ordering better and with lower overall complexity than asynchronous retry on a separate queue.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Interoperability",
+        "Performance"
+      ],
+      "uncertainty": "Medium",
+      "impact": "High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/shared-streaming-platform"
+      ],
+      "notes": "How to falsify: a per-partition retry queue preserves order with less blocking time and acceptable operational cost.",
+      "plans": [
+        {
+          "key": "HC-H10-P1",
+          "actionType": "Tracer Bullet",
+          "targetDate": "2026-06-30",
+          "description": "Tracer bullet on a critical consumer path; inject transient failures with windows of 1s, 5s, and 30s.",
+          "expectedOutcome": "Measure out-of-order delivery, consumer lag, throughput, and retry success rate.",
+          "curation": {
+            "source": "Appendix B.3, TP-10-A"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H10 (Synchronous retry for transient consumer failures)",
+        "team": "Platform",
+        "registered": "2026-04-12",
+        "pattern": "B1"
+      }
+    },
+    {
+      "key": "HC-H11",
+      "statement": "Keeping failure state inside the Kafka message flow increases coordination complexity across threads and complicates failure handling, compared to handling failures in the execution layer and keeping consumption non-blocking.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Reliability",
+        "Modifiability",
+        "Interoperability"
+      ],
+      "uncertainty": "Medium",
+      "impact": "High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/shared-streaming-platform"
+      ],
+      "notes": "How to falsify: modelling failure state in Kafka shows lower operational complexity and equal or better recovery than handling failures in the execution layer.",
+      "plans": [
+        {
+          "key": "HC-H11-P1",
+          "actionType": "Spike",
+          "targetDate": "2026-06-30",
+          "description": "Spike comparing both failure-state approaches on a real consumer.",
+          "expectedOutcome": "Measure consumer lag, blocked-thread time, states/transitions, and operational recovery steps for each approach.",
+          "curation": {
+            "source": "Appendix B.3, TP-11-A",
+            "originalType": "Architectural Spike"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H11 (Failure state inside vs. outside Kafka flow)",
+        "team": "Platform",
+        "registered": "2026-04-12",
+        "pattern": "B1"
+      }
+    },
+    {
+      "key": "HC-H12",
+      "statement": "Classifying errors as recoverable vs. non-recoverable before applying retry reduces consumer lag and computational cost without worsening the successful processing rate.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Performance",
+        "Reliability"
+      ],
+      "uncertainty": "Medium",
+      "impact": "High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/shared-streaming-platform"
+      ],
+      "notes": "How to falsify: indiscriminate retries improve final success rate without meaningful latency/capacity cost.",
+      "plans": [
+        {
+          "key": "HC-H12-P1",
+          "actionType": "Guideline",
+          "targetDate": "2026-06-30",
+          "description": "Define an error taxonomy and mandatory classification step before retry is applied.",
+          "expectedOutcome": "Practical directives for classifying errors before retry, consumable by all teams using the shared streaming platform.",
+          "curation": {
+            "source": "Appendix B.3, TP-12-A",
+            "originalType": "Guideline Implementation"
+          }
+        },
+        {
+          "key": "HC-H12-P2",
+          "actionType": "Analytics",
+          "targetDate": "2026-06-30",
+          "description": "Instrument analytics by error class on a real consumer: success rate, average attempts, extra time per message, and discards to DLT.",
+          "expectedOutcome": "A metrics dataset sufficient to falsify or support the hypothesis.",
+          "curation": {
+            "source": "Appendix B.3, TP-12-B",
+            "originalType": "Software Analytics (Architectural Trigger)"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H12 (Error classification before retry)",
+        "team": "Platform",
+        "registered": "2026-04-12",
+        "pattern": "B1"
+      }
+    },
+    {
+      "key": "HC-H13",
+      "statement": "Allowing fixes by mutating the payload before re-enqueueing increases consistency violations and makes traceability and auditing harder.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Auditability"
+      ],
+      "uncertainty": "Very Low",
+      "impact": "Very High",
+      "status": "Open",
+      "entityRefs": [
+        "component:default/shared-streaming-platform"
+      ],
+      "notes": "How to falsify: a formal correction mechanism fully preserves audit trail, causality, and reproducibility of the event.",
+      "plans": [
+        {
+          "key": "HC-H13-P1",
+          "actionType": "Experiment",
+          "targetDate": "2026-06-30",
+          "description": "Enforce an immutable-payload guideline; add automated validation in replay tooling; require mandatory architectural review for exceptions.",
+          "expectedOutcome": "Experiment results that validate or refute the hypothesis and establish a baseline for payload governance in the shared streaming platform.",
+          "curation": {
+            "source": "Appendix B.3, TP-13-A"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Appendix B.2, H13 (Payload immutability before re-enqueueing)",
+        "team": "Platform",
+        "registered": "2026-04-12",
+        "pattern": "B1"
+      }
+    }
+  ]
+}

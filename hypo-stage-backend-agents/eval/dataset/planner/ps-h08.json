@@ -1,0 +1,15 @@
+{
+  "id": "ps-h08",
+  "feature": "planner",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H08. Reference: the team's plans (hidden from the model).",
+  "input": {
+    "hypothesis": "PS-H08"
+  },
+  "expected": {
+    "actionTypes": [
+      "Guideline",
+      "Analytics"
+    ]
+  }
+}

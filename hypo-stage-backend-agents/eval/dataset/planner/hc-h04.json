@@ -1,0 +1,13 @@
+{
+  "id": "hc-h04",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H04 (Blob storage GDPR right-to-erasure). Coverage only: the team recorded no plans, so there is no reference and the fixture is excluded from the Jaccard analysis.",
+  "patterns": [
+    "B2"
+  ],
+  "input": {
+    "hypothesis": "HC-H04"
+  },
+  "expected": {}
+}

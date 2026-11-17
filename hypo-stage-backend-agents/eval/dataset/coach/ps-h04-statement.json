@@ -1,0 +1,15 @@
+{
+  "id": "ps-h04-statement",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H04. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "The integrity of data obtained from external systems can be assessed to avoid inconsistencies.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

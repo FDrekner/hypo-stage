@@ -1,0 +1,29 @@
+{
+  "id": "example-issue-trigger",
+  "feature": "issue",
+  "corpus": "example",
+  "example": true,
+  "notes": "A production report that meets the condition of the Trigger plan EX-H01-P2.",
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 77,
+          "title": "Checkout p95 above 300 ms for 20 minutes during Black Friday",
+          "body": "Grafana shows checkout p95 between 320 and 410 ms from 20:05 to 20:25 while orders peaked at ~620/min. Database CPU at 95%.",
+          "labels": ["bug", "production"],
+          "createdAt": "2026-11-27T20:30:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": ["EX-H01"],
+    "evidence": [{ "hypothesis": "EX-H01", "evidenceType": "trigger_fired" }],
+    "suggestions": [
+      { "hypothesis": "EX-H01", "kind": "link" },
+      { "hypothesis": "EX-H01", "kind": "status_change", "status": "Trigger-Fired" }
+    ],
+    "classifications": { "77": "bug" }
+  }
+}

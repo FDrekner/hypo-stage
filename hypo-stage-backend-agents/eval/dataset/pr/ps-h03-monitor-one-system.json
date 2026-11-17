@@ -1,0 +1,45 @@
+{
+  "id": "ps-h03-monitor-one-system",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H03; Fig. 1 (S1 Low/High -> S2 Low/High, unchanged). A reassessment is unlisted because the levels did not change in that sprint (R3). Synthetic input.",
+  "input": {
+    "number": 14,
+    "merged": true,
+    "title": "Monitor the tax registry integration and report failures automatically",
+    "body": "Tracer bullet for monitoring external systems: a scheduled health check of the tax registry API that records its status and opens an alert when it fails three times in a row. Built so the same structure can be reused for the other external systems.",
+    "files": [
+      {
+        "filename": "monitoring/health_check.ts",
+        "status": "added",
+        "additions": 5,
+        "deletions": 0,
+        "patch": "+export async function checkExternal(system: ExternalSystem) {\n+  const ok = await ping(system.healthUrl, { timeoutMs: 5000 });\n+  await statusStore.record(system.id, ok);\n+  if (await statusStore.consecutiveFailures(system.id) >= 3) await alerts.raise(system.id);\n+}"
+      },
+      {
+        "filename": "monitoring/systems.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const systems = [{ id: 'tax-registry', healthUrl: env.TAX_REGISTRY_HEALTH }];"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H03"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H03",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H03",
+        "kind": "planning_progress",
+        "planning": "PS-H03-P1",
+        "effect": "completes"
+      }
+    ]
+  }
+}

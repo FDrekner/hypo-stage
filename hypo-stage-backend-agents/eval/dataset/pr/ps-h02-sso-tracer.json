@@ -1,0 +1,68 @@
+{
+  "id": "ps-h02-sso-tracer",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H02 (\"accepted when the feature was integrated\"); Fig. 1 (S2 Medium/High -> S3 Low/Low). Label corrected (R3, confirming event): the article reports this hypothesis as accepted when the feature was integrated, which this event does, and Fig. 1 shows both levels at Low after it; the article names no impact-reducing action, so the impact drop is not attributed to this event. The uncertainty drop stays required: the source confirms the hypothesis with this event. Required reassessment was {\"uncertainty\": \"Low\", \"impact\": \"Low\"}; impact is now unconstrained. Synthetic input.",
+  "hypotheses": {
+    "PS-H02": {
+      "uncertainty": "Medium",
+      "impact": "High"
+    }
+  },
+  "input": {
+    "number": 31,
+    "merged": true,
+    "title": "Use government SSO for login in the process registration screen",
+    "body": "Wires the government single sign-on into the first functionality (process registration), end to end: login, session, claim mapping and logout workaround from the spike. Tested against the government staging environment.",
+    "files": [
+      {
+        "filename": "app/auth/sso_provider.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const ssoProvider = oidc({ issuer: env.SSO_ISSUER, clientId: env.SSO_CLIENT_ID, mapClaims: c => ({ nationalId: c.sub }) });"
+      },
+      {
+        "filename": "app/screens/process-registration/route.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-  requireLocalLogin();\n+  requireSso(ssoProvider);"
+      },
+      {
+        "filename": "e2e/sso-login.spec.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+test('registers a process after SSO login', async () => { await loginWithSso(); await registerProcess(); });"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H02"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H02",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H02",
+        "kind": "planning_progress",
+        "planning": "PS-H02-P2",
+        "effect": "completes"
+      },
+      {
+        "hypothesis": "PS-H02",
+        "kind": "reassessment",
+        "uncertainty": "Low"
+      },
+      {
+        "hypothesis": "PS-H02",
+        "kind": "status_change",
+        "status": "Validated"
+      }
+    ]
+  }
+}

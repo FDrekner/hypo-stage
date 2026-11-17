@@ -1,0 +1,10 @@
+{
+  "id": "hc-h02",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H02 (Kafka direct exposure via platform framework). Coverage only: the team recorded no plans, so there is no reference and the fixture is excluded from the Jaccard analysis.",
+  "input": {
+    "hypothesis": "HC-H02"
+  },
+  "expected": {}
+}

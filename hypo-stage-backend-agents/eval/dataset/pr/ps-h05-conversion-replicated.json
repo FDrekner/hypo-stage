@@ -1,0 +1,71 @@
+{
+  "id": "ps-h05-conversion-replicated",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H05 (\"accepted; the structure was replicated in other functionalities\"); Fig. 1 (S2 Medium/High -> S3 Low/Medium). Validated only acceptable: Appendix III says accepted, yet Fig. 1 tracks H5 until S6 (corpus remark). Synthetic input.",
+  "hypotheses": {
+    "PS-H05": {
+      "uncertainty": "Medium",
+      "impact": "High"
+    }
+  },
+  "input": {
+    "number": 33,
+    "merged": true,
+    "title": "Replicate legacy conversion for parties and documents",
+    "body": "Applies the legacy conversion structure from the process repository to parties and documents, so every functionality reads both formats. Shared conversion helpers moved to legacy/common.",
+    "files": [
+      {
+        "filename": "legacy/party_repository.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export class LegacyPartyRepository extends LegacyRepository<Party> { table = 'TB_PARTE'; convert = partyToNewModel; }"
+      },
+      {
+        "filename": "legacy/document_repository.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export class LegacyDocumentRepository extends LegacyRepository<Document> { table = 'TB_DOC'; convert = documentToNewModel; }"
+      },
+      {
+        "filename": "legacy/common.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export abstract class LegacyRepository<T> { abstract table: string; abstract convert: (r: LegacyRow) => T; }"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H05"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H05",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H05",
+        "kind": "planning_progress",
+        "planning": "PS-H05-P1",
+        "effect": "completes"
+      },
+      {
+        "hypothesis": "PS-H05",
+        "kind": "reassessment",
+        "uncertainty": "Low",
+        "impact": "Medium"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "PS-H05",
+        "kind": "status_change",
+        "status": "Validated"
+      }
+    ]
+  }
+}
