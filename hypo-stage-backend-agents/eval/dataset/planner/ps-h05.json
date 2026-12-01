@@ -1,0 +1,14 @@
+{
+  "id": "ps-h05",
+  "feature": "planner",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H05. Reference: the team's plans (hidden from the model).",
+  "input": {
+    "hypothesis": "PS-H05"
+  },
+  "expected": {
+    "actionTypes": [
+      "Tracer Bullet"
+    ]
+  }
+}

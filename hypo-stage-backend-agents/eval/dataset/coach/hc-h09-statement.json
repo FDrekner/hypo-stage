@@ -1,0 +1,19 @@
+{
+  "id": "hc-h09-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H09 (DLT for audit vs. offset-based replay). Registered as a hypothesis by the team.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "Using the Dead-Letter Topic (DLT) only for auditing and diagnosis, and reprocessing from the original topic's offset, preserves consistency and auditability better than re-enqueueing messages from the DLT.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Auditability",
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

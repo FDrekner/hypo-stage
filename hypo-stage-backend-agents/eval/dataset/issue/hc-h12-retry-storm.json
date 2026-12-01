@@ -1,0 +1,44 @@
+{
+  "id": "hc-h12-retry-storm",
+  "feature": "issue",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2 H12 (classifying errors before retry reduces lag and cost). A retry storm on non-recoverable errors supports it. Synthetic input.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 401,
+          "title": "Notifications consumer lag at 2M after schema errors were retried 10x each",
+          "body": "A producer released a payload with a renamed field. Every message failed schema validation and our consumer retried each one 10 times with backoff before sending it to the DLT. Lag reached 2M messages and CPU was pegged for 3 hours. These errors can never succeed on retry.",
+          "labels": [
+            "incident"
+          ],
+          "createdAt": "2026-05-08T08:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H12"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H12",
+        "kind": "link"
+      }
+    ],
+    "evidence": [
+      {
+        "hypothesis": "HC-H12",
+        "evidenceType": "supports"
+      }
+    ],
+    "classifications": {
+      "401": "bug"
+    }
+  }
+}

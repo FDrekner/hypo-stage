@@ -1,0 +1,54 @@
+{
+  "id": "hc-h03-worker-logs",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.3, HC-H03-P2 (extend framework logging to worker modules). Only the Kafka consumer workers are covered, so the plan advances. Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "patterns": [
+    "B2"
+  ],
+  "input": {
+    "number": 224,
+    "merged": true,
+    "title": "Transaction-aware logging for Kafka consumer workers",
+    "body": "Extends the Request Log context to Kafka consumer workers: each consumed message opens a log context and database transactions inside it are tagged with their IDs. Scheduled jobs are not covered yet.",
+    "files": [
+      {
+        "filename": "framework/worker/src/main/kotlin/ConsumerLogContext.kt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+inline fun <T> withMessageContext(record: ConsumerRecord<*, *>, block: () -> T): T = RequestLogContext.open(correlationId = record.key().toString()).use { block() }"
+      },
+      {
+        "filename": "framework/worker/src/main/kotlin/KafkaWorker.kt",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-        handler.handle(record)\n+        withMessageContext(record) { handler.handle(record) }"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H03"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H03",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H03",
+        "kind": "planning_progress",
+        "planning": "HC-H03-P2",
+        "effect": "advances"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H03",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

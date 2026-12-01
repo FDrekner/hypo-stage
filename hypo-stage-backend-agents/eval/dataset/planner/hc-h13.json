@@ -1,0 +1,17 @@
+{
+  "id": "hc-h13",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H13 (Payload immutability before re-enqueueing). Reference: the team's plans (hidden from the model).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "hypothesis": "HC-H13"
+  },
+  "expected": {
+    "actionTypes": [
+      "Experiment"
+    ]
+  }
+}

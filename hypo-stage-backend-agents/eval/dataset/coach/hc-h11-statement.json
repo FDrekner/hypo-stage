@@ -1,0 +1,20 @@
+{
+  "id": "hc-h11-statement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H11 (Failure state inside vs. outside Kafka flow). Registered as a hypothesis by the team.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "Keeping failure state inside the Kafka message flow increases coordination complexity across threads and complicates failure handling, compared to handling failures in the execution layer and keeping consumption non-blocking.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Reliability",
+      "Modifiability",
+      "Interoperability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ps-h09-as-other",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H09. Rewrite of PS-H09 into a other; written for the evaluation.",
+  "input": {
+    "statement": "Meeting with the client about the approval process next week.",
+    "sourceType": "Other",
+    "qualityAttributes": []
+  },
+  "expected": {
+    "classification": "other",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

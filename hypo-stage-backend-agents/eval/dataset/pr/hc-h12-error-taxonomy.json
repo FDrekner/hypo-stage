@@ -1,0 +1,62 @@
+{
+  "id": "hc-h12-error-taxonomy",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.3, HC-H12-P1 (error taxonomy and mandatory classification before retry). The guideline touches retry and failure handling, so links to HC-H10 and HC-H11 are acceptable. Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "number": 298,
+    "merged": true,
+    "title": "Error taxonomy and mandatory classification before retry",
+    "body": "Adds the error taxonomy to the streaming platform docs and a `classify()` step to the consumer library that every retry policy must call. Non-recoverable errors (validation, schema, authorization) go straight to the DLT.",
+    "files": [
+      {
+        "filename": "docs/streaming/error-taxonomy.md",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+| Class | Examples | Retry |\n+| recoverable | timeout, 503, lock wait | yes |\n+| non-recoverable | validation, schema, 403 | no, DLT |"
+      },
+      {
+        "filename": "streaming-lib/src/main/kotlin/RetryPolicy.kt",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-    fun shouldRetry(e: Throwable) = true\n+    fun shouldRetry(e: Throwable) = classify(e) == ErrorClass.RECOVERABLE"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H12"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H12",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H12",
+        "kind": "planning_progress",
+        "planning": "HC-H12-P1",
+        "effect": "completes"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H10",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H11",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H12",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

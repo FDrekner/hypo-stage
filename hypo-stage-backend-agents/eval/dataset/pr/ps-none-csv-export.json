@@ -1,0 +1,24 @@
+{
+  "id": "ps-none-csv-export",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025 (system scope). Negative: report formatting touches no hypothesis. Synthetic input.",
+  "input": {
+    "number": 38,
+    "merged": true,
+    "title": "Use semicolons and Brazilian date format in the CSV export",
+    "body": "Excel in the client's offices opens CSV with semicolons. Also formats dates as dd/mm/yyyy.",
+    "files": [
+      {
+        "filename": "app/reports/csv.ts",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "patch": "-const SEP = ',';\n+const SEP = ';';\n-  return d.toISOString();\n+  return format(d, 'dd/MM/yyyy');"
+      }
+    ]
+  },
+  "expected": {
+    "related": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hc-h07-statement",
+  "feature": "coach",
+  "notes": "Borderline: registered as a hypothesis by the team, but by ArchHypo's definitions it reads as a requirement, assumed true when written (\"must support\"). Source: Lima Neto, MSc thesis 2026, Appendix B.2, H07 (Blob ownership transfer across service domains). Registered as a hypothesis by the team. Label corrected (G1) after the blind label review: classified by ArchHypo's definitions of the statement as written, not by the team's registration; was 'hypothesis'.",
+  "patterns": [
+    "B5"
+  ],
+  "input": {
+    "statement": "Secure blob storage must support transferring blob ownership across service domains so blobs can move from one owning service to another.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Scalability",
+      "Usability",
+      "Configurability",
+      "Flexibility"
+    ]
+  },
+  "expected": {
+    "classification": "requirement",
+    "verdict": "needs_work"
+  }
+}

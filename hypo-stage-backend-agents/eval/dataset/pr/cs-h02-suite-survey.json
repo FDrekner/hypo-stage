@@ -1,0 +1,51 @@
+{
+  "id": "cs-h02-suite-survey",
+  "feature": "pr",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, p. 11 (spike over existing customers' test suites; generalizable scenarios were found). The paper reports the reduction only for the hypothesis as a whole, so a reassessment is acceptable. Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "input": {
+    "number": 49,
+    "merged": true,
+    "title": "Spike: recurrent verifications across customer test suites",
+    "body": "Analyzes the test suites of the 14 current customers and lists the verifications that recur. Script and results in spikes/recurrent-checks.",
+    "files": [
+      {
+        "filename": "spikes/recurrent-checks/analyze.py",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "patch": "+for suite in load_suites('customers/'):\n+    counts.update(classify(step) for step in suite.steps)"
+      },
+      {
+        "filename": "spikes/recurrent-checks/RESULTS.md",
+        "status": "added",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "+| Check | Customers |\n+| broken links | 12 |\n+| login form | 11 |\n+| search returns results | 8 |"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "CS-H02"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "CS-H02",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "CS-H02",
+        "kind": "planning_progress",
+        "planning": "CS-H02-P2",
+        "effect": "completes"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "CS-H02",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

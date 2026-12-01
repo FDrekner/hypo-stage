@@ -1,0 +1,15 @@
+{
+  "id": "cs-h03-statement",
+  "feature": "coach",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Defining Tests Through User Interface', p. 11. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "Users will be capable of creating tests by themselves through the platform user interface.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Usability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

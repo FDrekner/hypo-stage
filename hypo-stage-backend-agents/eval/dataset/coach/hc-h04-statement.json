@@ -1,0 +1,20 @@
+{
+  "id": "hc-h04-statement",
+  "feature": "coach",
+  "notes": "Borderline: registered as a hypothesis by the team, but by ArchHypo's definitions it reads as a requirement, assumed true when written (\"must retain\"). Source: Lima Neto, MSc thesis 2026, Appendix B.2, H04 (Blob storage GDPR right-to-erasure). Registered as a hypothesis by the team. Label corrected (G1) after the blind label review: classified by ArchHypo's definitions of the statement as written, not by the team's registration; was 'hypothesis'.",
+  "patterns": [
+    "B2"
+  ],
+  "input": {
+    "statement": "The secure blob storage service must retain a reference to the data subject in its domain data so all sensitive blobs can be deleted when the user exercises their right to erasure under applicable privacy regulation.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Auditability",
+      "Usability"
+    ]
+  },
+  "expected": {
+    "classification": "requirement",
+    "verdict": "needs_work"
+  }
+}

@@ -52,3 +52,7 @@ app-config.yaml
 # vscode database functionality support files
 *.session.sql
 
+
+# Offline evaluation results
+hypo-stage-backend-agents/eval/results/
+hypo-stage-backend-agents/eval/analysis/out/

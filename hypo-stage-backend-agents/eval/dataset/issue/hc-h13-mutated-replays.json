@@ -1,0 +1,88 @@
+{
+  "id": "hc-h13-mutated-replays",
+  "feature": "issue",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2 H13 (mutating payloads before re-enqueueing increases consistency violations and hurts traceability). Three issues reach the evidence-alert threshold (issues.alertThreshold = 3). Synthetic input.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 410,
+          "title": "Order totals differ from the original event after DLT replay",
+          "body": "Someone fixed the currency field by hand before re-enqueueing 40 orders from the DLT. Downstream totals now differ from the original events and we cannot tell which version was billed.",
+          "labels": [
+            "bug"
+          ],
+          "createdAt": "2026-05-20T09:00:00Z"
+        }
+      },
+      {
+        "issue": {
+          "number": 411,
+          "title": "Audit trail missing original payload for replayed invoices",
+          "body": "Auditors asked for the original invoice events. The replayed ones had their payload edited before re-enqueueing and the original version is gone.",
+          "labels": [
+            "bug",
+            "audit"
+          ],
+          "createdAt": "2026-05-27T09:00:00Z"
+        }
+      },
+      {
+        "issue": {
+          "number": 412,
+          "title": "Duplicate shipment after replaying an edited message",
+          "body": "A message edited before re-enqueueing got a new key, so deduplication did not catch it and the shipment was created twice.",
+          "labels": [
+            "bug"
+          ],
+          "createdAt": "2026-06-03T09:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H13"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H13",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H13",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H13",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H13",
+        "kind": "evidence_alert",
+        "evidenceType": "supports"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H09",
+        "kind": "link"
+      }
+    ],
+    "evidence": [
+      {
+        "hypothesis": "HC-H13",
+        "evidenceType": "supports"
+      }
+    ],
+    "classifications": {
+      "410": "bug",
+      "411": "bug",
+      "412": "bug"
+    }
+  }
+}

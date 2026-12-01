@@ -1,0 +1,54 @@
+{
+  "id": "hc-h05-dependency-matrix",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Section 5.6.2 (B3; at the end of the observation period H05 was the only hypothesis In Review, with the discovery plan still ongoing); Appendix B.3, HC-H05-P1 (dependency matrix, agnostic interface, migration sequencing). The PR delivers only the dependency matrix, so the plan advances. The source records no later levels or status, so a reassessment is acceptable (R3) and a status change is unlisted (R2). Synthetic input.",
+  "patterns": [
+    "B3"
+  ],
+  "input": {
+    "number": 236,
+    "merged": true,
+    "title": "Credit-bureau discovery: dependency matrix per integration",
+    "body": "First part of the credit-bureau discovery. Adds a dependency matrix that lists, for each bureau integration, the fields the service passes today and the fields the provider actually requires. Four of the six integrations need only the national ID; the other two also need one field of the loan application (contract ID, loan amount). The agnostic interface proposal and the migration sequencing come next.",
+    "files": [
+      {
+        "filename": "confidential-records-bureau-api/docs/discovery/dependency-matrix.md",
+        "status": "added",
+        "additions": 7,
+        "deletions": 0,
+        "patch": "+| Integration | Passed today | Provider requires |\n+| Score A | LoanApplication, Customer | national ID |\n+| Score B | LoanApplication, Customer | national ID |\n+| Fraud check | Customer, Device | national ID |\n+| Income proof | LoanApplication | national ID |\n+| Debt history | LoanApplication, Contract | national ID, contract ID |\n+| Restrictions | LoanApplication, Customer | national ID, loan amount |"
+      },
+      {
+        "filename": "confidential-records-bureau-api/scripts/extract_dependencies.kts",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "patch": "+// Lists the domain entities each BureauClient implementation reads.\n+bureauClients().forEach { c -> println(\"${c.name}: ${c.readEntities().joinToString()}\") }"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H05"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H05",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H05",
+        "kind": "planning_progress",
+        "planning": "HC-H05-P1",
+        "effect": "advances"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H05",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

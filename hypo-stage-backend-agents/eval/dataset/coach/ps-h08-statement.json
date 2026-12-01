@@ -1,0 +1,15 @@
+{
+  "id": "ps-h08-statement",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H08. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "The core features of the system will not be unavailable after the system enters production because of critical bugs.",
+    "sourceType": "Other",
+    "qualityAttributes": [
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

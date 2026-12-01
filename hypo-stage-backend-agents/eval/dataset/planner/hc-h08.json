@@ -1,0 +1,17 @@
+{
+  "id": "hc-h08",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H08 (Blob cross-client sharing governance). Reference: the team's plans (hidden from the model).",
+  "patterns": [
+    "B5"
+  ],
+  "input": {
+    "hypothesis": "HC-H08"
+  },
+  "expected": {
+    "actionTypes": [
+      "Guideline"
+    ]
+  }
+}

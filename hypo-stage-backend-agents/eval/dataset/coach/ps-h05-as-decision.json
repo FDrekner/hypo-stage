@@ -1,0 +1,17 @@
+{
+  "id": "ps-h05-as-decision",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H05. Rewrite of PS-H05 into a decision; written for the evaluation.",
+  "input": {
+    "statement": "We decided to convert the old data format inside the application instead of migrating the database.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Flexibility"
+    ]
+  },
+  "expected": {
+    "classification": "decision",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

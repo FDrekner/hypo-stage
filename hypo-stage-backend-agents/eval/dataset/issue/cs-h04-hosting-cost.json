@@ -1,0 +1,41 @@
+{
+  "id": "cs-h04-hosting-cost",
+  "feature": "issue",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, \"Dynamic Creation of Virtual Machines\", p. 12 (priority rose for other reasons, hosting cost and user-created tests, not because the load trigger fired). Trigger-Fired is therefore unlisted. Synthetic input.",
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 74,
+          "title": "Hosting cost: executor VMs idle most of the day",
+          "body": "Finance flagged the hosting bill. The 6 executor VMs run 24/7 but are busy only during customers' nightly runs (CPU under 20% the rest of the day). Could we create VMs on demand instead?",
+          "labels": [
+            "enhancement"
+          ],
+          "createdAt": "2024-05-02T15:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "CS-H04"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "CS-H04",
+        "kind": "link"
+      }
+    ],
+    "evidence": [
+      {
+        "hypothesis": "CS-H04",
+        "evidenceType": "supports"
+      }
+    ],
+    "classifications": {
+      "74": "improvement"
+    }
+  }
+}

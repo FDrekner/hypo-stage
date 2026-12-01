@@ -1,0 +1,57 @@
+{
+  "id": "ps-h04-consistency-tracer",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H04 (series of tracer bullets); Fig. 1 (S2 Medium/High -> S3 Low/High). Synthetic input.",
+  "hypotheses": {
+    "PS-H04": {
+      "uncertainty": "Medium",
+      "impact": "High"
+    }
+  },
+  "input": {
+    "number": 29,
+    "merged": true,
+    "title": "Tracer bullet: checksum and record-count verification for received batches",
+    "body": "Second tracer bullet of the series on data consistency. Each batch received from an external system now carries a record count and a checksum; the processor verifies both before importing and quarantines the batch on mismatch. A first approach (row-by-row comparison) was too slow and is removed.",
+    "files": [
+      {
+        "filename": "processing/verify_batch.ts",
+        "status": "added",
+        "additions": 4,
+        "deletions": 0,
+        "patch": "+export function verify(batch: Batch): Verification {\n+  if (batch.records.length !== batch.header.count) return { ok: false, reason: 'count' };\n+  return sha256(batch.raw) === batch.header.checksum ? { ok: true } : { ok: false, reason: 'checksum' };\n+}"
+      },
+      {
+        "filename": "processing/row_compare.ts",
+        "status": "removed",
+        "additions": 0,
+        "deletions": 1,
+        "patch": "-export function compareRows(a, b) { /* row-by-row comparison, too slow */ }"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H04"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H04",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H04",
+        "kind": "planning_progress",
+        "planning": "PS-H04-P1",
+        "effect": "advances"
+      },
+      {
+        "hypothesis": "PS-H04",
+        "kind": "reassessment",
+        "uncertainty": "Low",
+        "impactDirection": "same"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cs-h03",
+  "feature": "planner",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Defining Tests Through User Interface', p. 11. Reference: the team's plans (hidden from the model).",
+  "input": {
+    "hypothesis": "CS-H03"
+  },
+  "expected": {
+    "actionTypes": [
+      "Experiment"
+    ]
+  }
+}

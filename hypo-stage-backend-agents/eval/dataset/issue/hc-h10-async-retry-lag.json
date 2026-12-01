@@ -1,0 +1,50 @@
+{
+  "id": "hc-h10-async-retry-lag",
+  "feature": "issue",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2 H10 (limited synchronous retry preserves ordering with lower complexity than asynchronous retry). Out-of-order processing after an async retry queue supports it. Synthetic input.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 415,
+          "title": "Account events applied out of order after moving retries to a separate queue",
+          "body": "Since the payments team moved transient-failure retries to a separate retry topic, balance updates are sometimes applied before the account-opened event that preceded them. Ordering per partition is lost when a message goes through the retry topic.",
+          "labels": [
+            "bug"
+          ],
+          "createdAt": "2026-05-15T09:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H10"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H10",
+        "kind": "link"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H11",
+        "kind": "link"
+      }
+    ],
+    "evidence": [
+      {
+        "hypothesis": "HC-H10",
+        "evidenceType": "supports"
+      }
+    ],
+    "classifications": {
+      "415": "bug"
+    }
+  }
+}

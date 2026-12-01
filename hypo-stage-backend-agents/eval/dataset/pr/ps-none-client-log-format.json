@@ -1,0 +1,30 @@
+{
+  "id": "ps-none-client-log-format",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H03 (near-miss). Negative: a log-format change in the external-system client does not affect inoperability detection; linking H03 is acceptable. Synthetic input.",
+  "input": {
+    "number": 40,
+    "merged": true,
+    "title": "Structured logs in the external systems HTTP client",
+    "body": "Switches the HTTP client logs from free text to JSON lines so they can be searched in the log server. No behavior change.",
+    "files": [
+      {
+        "filename": "integration/http_client.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-  log.info(`GET ${url} ${res.status} ${ms}ms`);\n+  log.info({ method: 'GET', url, status: res.status, ms });"
+      }
+    ]
+  },
+  "expected": {
+    "related": [],
+    "acceptable": [
+      {
+        "hypothesis": "PS-H03",
+        "kind": "link"
+      }
+    ]
+  }
+}

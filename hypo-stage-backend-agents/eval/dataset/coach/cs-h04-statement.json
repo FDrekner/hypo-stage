@@ -1,0 +1,15 @@
+{
+  "id": "cs-h04-statement",
+  "feature": "coach",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Dynamic Creation of Virtual Machines', p. 12. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "Creating and allocating virtual machines dynamically can improve scalability and performance.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Scalability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ps-none-docs-typo",
+  "feature": "issue",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025 (system scope). Negative. Synthetic input.",
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 95,
+          "title": "Typo in the user manual, chapter 3",
+          "body": "\"procces\" should be \"process\" in section 3.2.",
+          "labels": [
+            "docs"
+          ],
+          "createdAt": "2024-09-10T10:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [],
+    "evidence": [],
+    "classifications": {
+      "95": "other"
+    }
+  }
+}

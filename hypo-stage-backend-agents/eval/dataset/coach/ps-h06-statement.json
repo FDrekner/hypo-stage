@@ -1,0 +1,15 @@
+{
+  "id": "ps-h06-statement",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H06. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "With a short online training, a user of the old system will be capable of using the new one.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Usability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

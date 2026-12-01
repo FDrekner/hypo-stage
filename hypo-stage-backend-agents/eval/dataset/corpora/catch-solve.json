@@ -1,0 +1,172 @@
+{
+  "id": "catch-solve",
+  "description": "Catch Solve start-up (web testing and monitoring). Four architectural hypotheses elicited with the founder in mid-2022 and revisited after 10 months. Seeded at the initial assessment, status Open.",
+  "sources": [
+    "K. Silva, J. Melegati, X. Wang, M. Ferreira, E. Guerra. Using hypotheses to manage technical uncertainty and architecture evolution in a software start-up. IEEE Software 41(4):7-13, 2024. doi:10.1109/MS.2024.3383628"
+  ],
+  "repository": "eval/catch-solve",
+  "entityRefs": [
+    "component:default/catch-solve-platform"
+  ],
+  "hypotheses": [
+    {
+      "key": "CS-H01",
+      "statement": "The lack of redundancy can cause problems with application availability for the customers.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Availability"
+      ],
+      "uncertainty": "Very Low",
+      "impact": "Low",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "CS-H01-P1",
+          "actionType": "Analytics",
+          "description": "Monitor application availability through unavailability reports.",
+          "expectedOutcome": "Know whether the lack of redundancy actually affects customers.",
+          "curation": {
+            "source": "p. 10, 'Application Availability'",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "CS-H01-P2",
+          "actionType": "Trigger",
+          "description": "Architectural trigger on the number of new customers: when it is reached, revisit redundancy.",
+          "expectedOutcome": "Revisit the redundancy decision only when the customer base grows.",
+          "curation": {
+            "source": "p. 10, 'Application Availability'",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table 1; levels and plans in 'Application Availability', p. 10",
+        "inferred": [
+          "sourceType"
+        ],
+        "levelsText": "impact 'considered low'; uncertainty 'classified as very low'",
+        "outcome": "After 10 months: priority lowered; some database redundancy was added for maintainability, improving availability as a side effect. No reassessment reported."
+      }
+    },
+    {
+      "key": "CS-H02",
+      "statement": "Test templates can be used to generate tests for different applications.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Reusability"
+      ],
+      "uncertainty": "Very High",
+      "impact": "Very High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "CS-H02-P1",
+          "actionType": "Tracer Bullet",
+          "description": "Create a reusable test template instance and integrate it into the current architecture.",
+          "expectedOutcome": "Learn how parameterized test templates fit the component that executes the tests.",
+          "curation": {
+            "source": "p. 11, 'Defining Tests Through User Interface'",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "CS-H02-P2",
+          "actionType": "Spike",
+          "description": "Investigate the test suites of existing customers to identify recurrent verifications.",
+          "expectedOutcome": "A list of typical checks that could be generalized into templates.",
+          "curation": {
+            "source": "p. 11",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table 1; 'Defining Tests Through User Interface', p. 11",
+        "inferred": [
+          "sourceType"
+        ],
+        "levelsText": "both hypotheses 'very high uncertainty'; the first 'very high in terms of impact'",
+        "outcome": "After 10 months: generalizable scenarios found, three student proofs of concept, a broken-URL test shipped as a feature; 'uncertainty and impact were reduced significantly' (no levels given)."
+      }
+    },
+    {
+      "key": "CS-H03",
+      "statement": "Users will be capable of creating tests by themselves through the platform user interface.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Usability"
+      ],
+      "uncertainty": "Very High",
+      "impact": "Medium",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "CS-H03-P1",
+          "actionType": "Experiment",
+          "description": "Survey potential customers to confirm their interest in creating tests themselves through the user interface.",
+          "expectedOutcome": "Evidence on whether customers would accept configuring tests directly.",
+          "curation": {
+            "source": "p. 11",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table 1; 'Defining Tests Through User Interface', p. 11",
+        "inferred": [
+          "sourceType"
+        ],
+        "levelsText": "'very high uncertainty'; second hypothesis impact 'medium'",
+        "outcome": "An interface mockup was added to product presentations and had good acceptance from potential customers."
+      }
+    },
+    {
+      "key": "CS-H04",
+      "statement": "Creating and allocating virtual machines dynamically can improve scalability and performance.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Scalability"
+      ],
+      "uncertainty": "Low",
+      "impact": "Medium",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "CS-H04-P1",
+          "actionType": "Trigger",
+          "description": "Architectural trigger based on the server load.",
+          "expectedOutcome": "Turn attention to dynamic virtual machine allocation only when the load requires it.",
+          "curation": {
+            "source": "p. 12, 'Dynamic Creation of Virtual Machines'",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "CS-H04-P2",
+          "actionType": "Spike",
+          "description": "When the trigger fires, explore alternatives for creating virtual machines dynamically.",
+          "expectedOutcome": "Knowledge about the impact of the alternative solutions.",
+          "curation": {
+            "source": "p. 12",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table 1; 'Dynamic Creation of Virtual Machines', p. 12",
+        "inferred": [
+          "sourceType"
+        ],
+        "levelsText": "uncertainty 'considered low'; impact 'considered medium'",
+        "remarks": "The prose also names performance; Table 1 lists only Scalability.",
+        "outcome": "After 10 months the priority rose for other reasons (hosting cost, user-created tests); the spike was running."
+      }
+    }
+  ]
+}

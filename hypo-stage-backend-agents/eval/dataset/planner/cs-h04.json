@@ -1,0 +1,15 @@
+{
+  "id": "cs-h04",
+  "feature": "planner",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Dynamic Creation of Virtual Machines', p. 12. Reference: the team's plans (hidden from the model).",
+  "input": {
+    "hypothesis": "CS-H04"
+  },
+  "expected": {
+    "actionTypes": [
+      "Trigger",
+      "Spike"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "hc-none-kotlin-bump",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2 H01 (near-miss). Negative: a routine dependency bump in the service template does not test its readiness to scale; linking HC-H01 is acceptable. Synthetic input.",
+  "input": {
+    "number": 140,
+    "merged": true,
+    "title": "Bump Kotlin to 2.0.21 in the service template",
+    "body": "Routine dependency update.",
+    "files": [
+      {
+        "filename": "kotlin-jooq-spring-service-template/build.gradle.kts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-    kotlin(\"jvm\") version \"2.0.20\"\n+    kotlin(\"jvm\") version \"2.0.21\""
+      }
+    ]
+  },
+  "expected": {
+    "related": [],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H01",
+        "kind": "link"
+      }
+    ]
+  }
+}

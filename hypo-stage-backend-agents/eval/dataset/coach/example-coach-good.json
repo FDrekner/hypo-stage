@@ -1,0 +1,14 @@
+{
+  "id": "example-coach-good",
+  "feature": "coach",
+  "corpus": "example",
+  "example": true,
+  "notes": "Positive: the corpus hypothesis EX-H01 is already falsifiable and specific.",
+  "input": {
+    "statement": "A single PostgreSQL instance can serve the checkout load of 500 orders per minute during sales with p95 latency under 300 ms",
+    "sourceType": "Quality Attribute",
+    "qualityAttributes": ["Performance", "Scalability"],
+    "entityRefs": ["component:default/checkout-service"]
+  },
+  "expected": { "classification": "hypothesis", "verdict": "ok", "falsifiable": true }
+}

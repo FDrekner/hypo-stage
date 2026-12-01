@@ -1,0 +1,54 @@
+{
+  "id": "hc-h10-retry-tracer",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.3, HC-H10-P1 (inject transient failures with 1 s, 5 s and 30 s windows). Only the 1 s window is covered, so the plan advances. Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "number": 305,
+    "merged": true,
+    "title": "Tracer bullet: synchronous retry on the payments consumer with 1s fault injection",
+    "body": "Adds a bounded synchronous retry (3 attempts, 200 ms backoff) on the payments consumer thread and a fault injector that fails the downstream call for 1 s windows. Dashboard with out-of-order deliveries, lag and retry success. The 5 s and 30 s windows are next.",
+    "files": [
+      {
+        "filename": "payments-consumer/src/main/kotlin/RetryingHandler.kt",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+class RetryingHandler(private val inner: Handler) : Handler {\n+    override fun handle(r: Record) = retry(times = 3, backoff = 200.milliseconds) { inner.handle(r) }\n+}"
+      },
+      {
+        "filename": "payments-consumer/src/test/kotlin/FaultInjector.kt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+val window1s = FaultWindow(duration = 1.seconds, every = 30.seconds)"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H10"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H10",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H10",
+        "kind": "planning_progress",
+        "planning": "HC-H10-P1",
+        "effect": "advances"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H10",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

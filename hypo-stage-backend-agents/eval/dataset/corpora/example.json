@@ -1,0 +1,40 @@
+{
+  "id": "example",
+  "example": true,
+  "description": "Small invented corpus for the harness smoke test. Not part of the evaluation dataset.",
+  "repository": "example-org/checkout-service",
+  "entityRefs": ["component:default/checkout-service"],
+  "hypotheses": [
+    {
+      "key": "EX-H01",
+      "statement": "A single PostgreSQL instance can serve the checkout load of 500 orders per minute during sales with p95 latency under 300 ms",
+      "sourceType": "Quality Attribute",
+      "qualityAttributes": ["Performance", "Scalability"],
+      "uncertainty": "High",
+      "impact": "High",
+      "plans": [
+        {
+          "key": "EX-H01-P1",
+          "actionType": "Spike",
+          "description": "Load test the checkout endpoints against one database instance with k6",
+          "expectedOutcome": "Know the p95 latency at 500 orders per minute"
+        },
+        {
+          "key": "EX-H01-P2",
+          "actionType": "Trigger",
+          "description": "Alert when p95 checkout latency exceeds 300 ms in production for 10 minutes",
+          "expectedOutcome": "Revisit the single-instance decision when the alert fires"
+        }
+      ]
+    },
+    {
+      "key": "EX-H02",
+      "statement": "Store staff will be able to use the new back-office screens after a one-hour training",
+      "sourceType": "Requirements",
+      "qualityAttributes": ["Usability"],
+      "uncertainty": "Medium",
+      "impact": "Low",
+      "plans": []
+    }
+  ]
+}

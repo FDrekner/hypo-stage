@@ -1,0 +1,56 @@
+{
+  "id": "ps-h08-tdd-ci",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H08 (automated tests and TDD for complex logic; tests run in CI and monitored); Fig. 1 (S1 -> S2 unchanged at Very High/Very High). Both plans progress, so only the plans are required, not the effect (R4); a reassessment is unlisted. Synthetic input.",
+  "input": {
+    "number": 16,
+    "merged": true,
+    "title": "Unit tests for deadline calculation and run tests in CI",
+    "body": "Adds test-first unit tests for the procedural deadline calculation (the most complex rule so far) and a CI job that runs the suite on every push and publishes the results.",
+    "files": [
+      {
+        "filename": "domain/deadlines.test.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+it('skips weekends and holidays', () => { expect(deadline('2024-03-28', 5)).toBe('2024-04-05'); });"
+      },
+      {
+        "filename": "domain/deadlines.ts",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-  return addDays(start, days);\n+  return addBusinessDays(start, days, holidays);"
+      },
+      {
+        "filename": ".ci/pipeline.yml",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+test:\n+  script: yarn test --reporter junit\n+  artifacts: { reports: { junit: junit.xml } }"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H08"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H08",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H08",
+        "kind": "planning_progress",
+        "planning": "PS-H08-P1"
+      },
+      {
+        "hypothesis": "PS-H08",
+        "kind": "planning_progress",
+        "planning": "PS-H08-P2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "example-planner-h01",
+  "feature": "planner",
+  "corpus": "example",
+  "example": true,
+  "notes": "High uncertainty and high impact: profile act_now. Reference = the plans in the corpus (hidden from the model).",
+  "input": { "hypothesis": "EX-H01" },
+  "expected": { "actionTypes": ["Spike", "Trigger"] }
+}

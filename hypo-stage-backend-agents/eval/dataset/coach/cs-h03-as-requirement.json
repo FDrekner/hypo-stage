@@ -1,0 +1,16 @@
+{
+  "id": "cs-h03-as-requirement",
+  "feature": "coach",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Defining Tests Through User Interface', p. 11. Rewrite of CS-H03 into a requirement; written for the evaluation. Label fix 2026-11-19: falsifiable unset (testable requirement, not clear-cut).",
+  "input": {
+    "statement": "The platform must let users create tests through the user interface.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Usability"
+    ]
+  },
+  "expected": {
+    "classification": "requirement",
+    "verdict": "needs_work"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "ps-h04-comparison-service",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H04 (service comparing processed and received data, with an interface for errors; monitored until the end); Fig. 1 (S3 Low/High -> S4 Low/Low). Validated is acceptable: the solution was in place but monitored to the end. Label corrected (R3, attribution): this event carries out the monitoring service whose data Appendix III says was watched until the end, so the impact drop in Fig. 1 is not owned by this single event. Only impact moves in this step, so no level change remains required and a reassessment is acceptable. Required reassessment was {\"impact\": \"Low\", \"uncertaintyDirection\": \"same\"}. Synthetic input.",
+  "hypotheses": {
+    "PS-H04": {
+      "uncertainty": "Low",
+      "impact": "High"
+    }
+  },
+  "input": {
+    "number": 47,
+    "merged": true,
+    "title": "Reconciliation service and error screen for imported data",
+    "body": "Adds a nightly reconciliation service that compares the records successfully processed with the records received from each external system, and a screen listing the inconsistencies for the operators.",
+    "files": [
+      {
+        "filename": "processing/reconciliation.ts",
+        "status": "added",
+        "additions": 5,
+        "deletions": 0,
+        "patch": "+export async function reconcile(day: Date) {\n+  const received = await inbox.countBySystem(day);\n+  const processed = await imported.countBySystem(day);\n+  return diff(received, processed).map(d => errors.record(d));\n+}"
+      },
+      {
+        "filename": "app/screens/import-errors/index.tsx",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const ImportErrors = () => <Table rows={useImportErrors()} />;"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H04"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H04",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H04",
+        "kind": "planning_progress",
+        "planning": "PS-H04-P2",
+        "effect": "completes"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "PS-H04",
+        "kind": "status_change",
+        "status": "Validated"
+      },
+      {
+        "hypothesis": "PS-H04",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

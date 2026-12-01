@@ -1,0 +1,15 @@
+{
+  "id": "cs-h02-statement",
+  "feature": "coach",
+  "notes": "Source: Catch Solve, IEEE Software 2024, Table 1; 'Defining Tests Through User Interface', p. 11. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "Test templates can be used to generate tests for different applications.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Reusability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

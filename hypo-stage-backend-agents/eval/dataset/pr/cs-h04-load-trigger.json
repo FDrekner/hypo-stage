@@ -1,0 +1,50 @@
+{
+  "id": "cs-h04-load-trigger",
+  "feature": "pr",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024, \"Dynamic Creation of Virtual Machines\", p. 12 (architectural trigger based on server load). Whether implementing the alert completes the trigger plan is a judgment call, so only the plan is required (R4). Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "input": {
+    "number": 57,
+    "merged": true,
+    "title": "Alert when test servers stay above 80% load",
+    "body": "Adds a load metric for the test execution servers and an alert when the average stays above 80% for 30 minutes, so we know when to look at dynamic VM allocation.",
+    "files": [
+      {
+        "filename": "ops/alerts/server_load.yml",
+        "status": "added",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "+- alert: TestServersOverloaded\n+  expr: avg(cpu_load{role=\"executor\"}) > 0.8\n+  for: 30m"
+      },
+      {
+        "filename": "executor/metrics.ts",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+gauge('cpu_load', () => os.loadavg()[0] / os.cpus().length);"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "CS-H04"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "CS-H04",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "CS-H04",
+        "kind": "planning_progress",
+        "planning": "CS-H04-P1"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "CS-H04",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

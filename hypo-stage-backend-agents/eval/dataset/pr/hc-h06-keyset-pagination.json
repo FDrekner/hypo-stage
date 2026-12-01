@@ -1,0 +1,59 @@
+{
+  "id": "hc-h06-keyset-pagination",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2 and B.3, HC-H06-P1 (chunked keyset pagination; validated with a 5x volume test per the notes, status Open in Appendix B). Validated is acceptable. Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "patterns": [
+    "B4"
+  ],
+  "input": {
+    "number": 131,
+    "merged": true,
+    "title": "Billing aggregation: chunked keyset pagination with per-chunk transactions",
+    "body": "Rewrites the billing aggregation loop: reads 10k rows at a time with `id > :lastProcessedId ORDER BY id LIMIT 10000`, each chunk in its own transaction so the first-level cache is cleared. Volume test with 45M rows: heap stays under 600 MB (sawtooth), index scans only.",
+    "files": [
+      {
+        "filename": "billing-aggregation-worker/src/main/kotlin/AggregationJob.kt",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 2,
+        "patch": "-    @Transactional\n-    fun run() = repository.streamAll().forEach(::aggregate)\n+    fun run() {\n+        var last = 0L\n+        while (true) {\n+            val chunk = repository.nextChunk(last, CHUNK_SIZE)   // own transaction\n+            if (chunk.isEmpty()) break\n+            chunk.forEach(::aggregate); last = chunk.last().id\n+        }\n+    }"
+      },
+      {
+        "filename": "billing-aggregation-worker/src/main/kotlin/BillingRepository.kt",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 0,
+        "patch": "+    @Transactional(readOnly = true)\n+    fun nextChunk(after: Long, size: Int) = query(\"SELECT * FROM billing_records WHERE id > ? ORDER BY id LIMIT ?\", after, size)"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H06"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H06",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H06",
+        "kind": "planning_progress",
+        "planning": "HC-H06-P1",
+        "effect": "completes"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H06",
+        "kind": "status_change",
+        "status": "Validated"
+      },
+      {
+        "hypothesis": "HC-H06",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

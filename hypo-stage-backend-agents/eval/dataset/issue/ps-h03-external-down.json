@@ -1,0 +1,41 @@
+{
+  "id": "ps-h03-external-down",
+  "feature": "issue",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H03 (inoperability detected and the responsible person notified without user reports). Synthetic input.",
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 91,
+          "title": "Tax registry unavailable for 2h - detected by the availability panel",
+          "body": "The availability panel marked the tax registry as down at 09:12 and the owner got the e-mail. Users did not have to report it. The registry came back at 11:05; imports resumed automatically.",
+          "labels": [
+            "incident"
+          ],
+          "createdAt": "2024-10-03T11:20:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H03"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H03",
+        "kind": "link"
+      }
+    ],
+    "evidence": [
+      {
+        "hypothesis": "PS-H03",
+        "evidenceType": "supports"
+      }
+    ],
+    "classifications": {
+      "91": "bug"
+    }
+  }
+}

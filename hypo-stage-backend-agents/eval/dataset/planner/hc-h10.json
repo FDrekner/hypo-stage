@@ -1,0 +1,17 @@
+{
+  "id": "hc-h10",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H10 (Synchronous retry for transient consumer failures). Reference: the team's plans (hidden from the model).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "hypothesis": "HC-H10"
+  },
+  "expected": {
+    "actionTypes": [
+      "Tracer Bullet"
+    ]
+  }
+}

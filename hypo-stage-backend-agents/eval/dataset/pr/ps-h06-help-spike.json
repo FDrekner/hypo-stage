@@ -1,0 +1,45 @@
+{
+  "id": "ps-h06-help-spike",
+  "feature": "pr",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H06 (spikes for dynamic aids and help search); Fig. 1 (levels unchanged until S6). H6 was monitored and not considered accepted until the end, so a reassessment and Validated are unlisted. Synthetic input.",
+  "input": {
+    "number": 21,
+    "merged": true,
+    "title": "Spike: contextual field hints and searchable help",
+    "body": "Architectural spike on help mechanisms: tooltips generated from field metadata, and a search box over the help pages. Both work with the platform components; notes in spikes/help/NOTES.md.",
+    "files": [
+      {
+        "filename": "spikes/help/field_hints.tsx",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+export const FieldHint = ({ field }: { field: FieldMeta }) => <Tooltip text={field.help} />;"
+      },
+      {
+        "filename": "spikes/help/NOTES.md",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "patch": "+- Field hints from metadata: works, no per-screen code\n+- Help search: client-side index over 40 pages, < 50 ms"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H06"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H06",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "PS-H06",
+        "kind": "planning_progress",
+        "planning": "PS-H06-P3",
+        "effect": "completes"
+      }
+    ]
+  }
+}

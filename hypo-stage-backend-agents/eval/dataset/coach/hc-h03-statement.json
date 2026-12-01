@@ -1,0 +1,20 @@
+{
+  "id": "hc-h03-statement",
+  "feature": "coach",
+  "notes": "Borderline: registered as a hypothesis by the team, but by ArchHypo's definitions it reads as a decision: an imperative design direction (\"Decouple ... by evolving\"). Source: Lima Neto, MSc thesis 2026, Appendix B.2, H03 (Decouple eng. logs from security/compliance audit). Registered as a hypothesis by the team. Label corrected (G1) after the blind label review: classified by ArchHypo's definitions of the statement as written, not by the team's registration; was 'hypothesis'.",
+  "patterns": [
+    "B2"
+  ],
+  "input": {
+    "statement": "Decouple engineering/observability logs from security/compliance auditing by evolving database logging toward a unified Request Logs capability on the internal platform framework.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Observability",
+      "Auditability"
+    ]
+  },
+  "expected": {
+    "classification": "decision",
+    "verdict": "needs_work"
+  }
+}

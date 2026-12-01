@@ -1,0 +1,16 @@
+{
+  "id": "cs-h01-statement",
+  "feature": "coach",
+  "notes": "Borderline: registered as a hypothesis by the team, but by ArchHypo's definitions it reads as a risk: a possible event and its impact (\"can cause problems\"), with nothing framed for investigation. Source: Catch Solve, IEEE Software 2024, Table 1; levels and plans in 'Application Availability', p. 10. Registered as a hypothesis by the team. Label corrected (G1) after the blind label review: classified by ArchHypo's definitions of the statement as written, not by the team's registration; was 'hypothesis'.",
+  "input": {
+    "statement": "The lack of redundancy can cause problems with application availability for the customers.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Availability"
+    ]
+  },
+  "expected": {
+    "classification": "risk",
+    "verdict": "needs_work"
+  }
+}

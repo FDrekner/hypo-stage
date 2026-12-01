@@ -1,0 +1,10 @@
+{
+  "extends": "@backstage/cli/config/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "emitDeclarationOnly": false,
+    "incremental": false
+  },
+  "include": ["**/*.ts", "../src/**/*.ts"],
+  "exclude": ["results", "../src/**/*.test.ts"]
+}

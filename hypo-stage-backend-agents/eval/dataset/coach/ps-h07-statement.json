@@ -1,0 +1,13 @@
+{
+  "id": "ps-h07-statement",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H07. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "The core functionalities of the system will be in production on the target date.",
+    "sourceType": "Other",
+    "qualityAttributes": []
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "example-coach-requirement",
+  "feature": "coach",
+  "example": true,
+  "notes": "Negative: a requirement written as if it were a hypothesis.",
+  "input": {
+    "statement": "The system must export monthly sales reports as PDF",
+    "sourceType": "Requirements",
+    "qualityAttributes": []
+  },
+  "expected": { "classification": "requirement", "verdict": "needs_work" }
+}

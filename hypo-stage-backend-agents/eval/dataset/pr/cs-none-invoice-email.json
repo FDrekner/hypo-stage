@@ -1,0 +1,24 @@
+{
+  "id": "cs-none-invoice-email",
+  "feature": "pr",
+  "corpus": "catch-solve",
+  "notes": "Source: Catch Solve, IEEE Software 2024 (system scope). Negative: billing e-mail copy touches no hypothesis. Synthetic input.",
+  "input": {
+    "number": 63,
+    "merged": true,
+    "title": "New invoice e-mail template",
+    "body": "Marketing asked for the new logo and a shorter text in the invoice e-mail.",
+    "files": [
+      {
+        "filename": "billing/templates/invoice.html",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "patch": "-<img src=\"logo-old.png\">\n+<img src=\"logo-2024.svg\">\n-<p>Dear customer, please find attached...</p>\n+<p>Your invoice is attached.</p>"
+      }
+    ]
+  },
+  "expected": {
+    "related": []
+  }
+}

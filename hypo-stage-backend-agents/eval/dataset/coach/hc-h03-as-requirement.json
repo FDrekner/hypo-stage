@@ -1,0 +1,20 @@
+{
+  "id": "hc-h03-as-requirement",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H03 (Decouple eng. logs from security/compliance audit). Rewrite of HC-H03 into a requirement; written for the evaluation. Label fix 2026-11-19: falsifiable unset (testable requirement, not clear-cut).",
+  "patterns": [
+    "B2"
+  ],
+  "input": {
+    "statement": "Request logs must include the database transaction IDs.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Observability",
+      "Auditability"
+    ]
+  },
+  "expected": {
+    "classification": "requirement",
+    "verdict": "needs_work"
+  }
+}

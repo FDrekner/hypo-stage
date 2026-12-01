@@ -1,0 +1,17 @@
+{
+  "id": "ps-h06-as-other",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H06. Rewrite of PS-H06 into a other; written for the evaluation.",
+  "input": {
+    "statement": "Training for the new system.",
+    "sourceType": "Requirements",
+    "qualityAttributes": [
+      "Usability"
+    ]
+  },
+  "expected": {
+    "classification": "other",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

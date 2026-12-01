@@ -1,0 +1,58 @@
+{
+  "id": "hc-h13-immutable-replay",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.3, HC-H13-P1 (immutable-payload guideline, automated validation in replay tooling, review for exceptions). Only the validation is added, so the plan advances; HC-H09 (replay from the DLT) is a plausible second link. Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "number": 312,
+    "merged": true,
+    "title": "Replay tool: reject replays whose payload differs from the original event",
+    "body": "The replay CLI now hashes the payload being re-enqueued and refuses it if it differs from the original event's hash. An `--exception <ADR>` flag allows it with a reference to an approved architectural review.",
+    "files": [
+      {
+        "filename": "replay-tool/src/main/kotlin/ReplayCommand.kt",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+        require(sha256(payload) == original.payloadHash || exceptionAdr != null) { \"payload was mutated; pass --exception <ADR>\" }"
+      },
+      {
+        "filename": "replay-tool/src/test/kotlin/ReplayCommandTest.kt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+    @Test fun `mutated payload is rejected`() { assertThrows<IllegalArgumentException> { replay(mutated) } }"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H13"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H13",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H13",
+        "kind": "planning_progress",
+        "planning": "HC-H13-P1",
+        "effect": "advances"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H09",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H13",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "hc-none-blob-readme",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.1 (secure blob storage). Negative: a README typo touches no hypothesis. Synthetic input.",
+  "input": {
+    "number": 150,
+    "merged": true,
+    "title": "Fix typo in secure blob storage README",
+    "body": null,
+    "files": [
+      {
+        "filename": "secure-blob-storage-api/README.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "-Uploads are encryted at rest.\n+Uploads are encrypted at rest."
+      }
+    ]
+  },
+  "expected": {
+    "related": []
+  }
+}

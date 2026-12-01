@@ -1,0 +1,61 @@
+{
+  "id": "hc-h03-txid-request-log",
+  "feature": "pr",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.3, HC-H03-P1 (default mapping of database transaction IDs into the Request Log). No later levels are recorded, so a reassessment is acceptable. Synthetic input. Label fix 2026-11-19: reassessment acceptable (R3, source silent).",
+  "patterns": [
+    "B2"
+  ],
+  "input": {
+    "number": 210,
+    "merged": true,
+    "title": "Map database transaction IDs into the Request Log by default",
+    "body": "Every request handled through the platform framework now records the database transaction IDs it opened in its Request Log entry, and application log lines inherit them via MDC. No wiring needed in the services.",
+    "files": [
+      {
+        "filename": "framework/logging/src/main/kotlin/RequestLogContext.kt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+    fun onTransactionBegin(txId: Long) { current().transactionIds += txId; MDC.put(\"db.tx_ids\", current().transactionIds.joinToString()) }"
+      },
+      {
+        "filename": "framework/persistence/src/main/kotlin/TransactionListener.kt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+class TxIdListener : TransactionListener { override fun begin(ctx: TransactionContext) = RequestLogContext.onTransactionBegin(ctx.txId()) }"
+      },
+      {
+        "filename": "framework/logging/src/test/kotlin/RequestLogContextTest.kt",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "patch": "+    @Test fun `request log carries tx ids`() { assertThat(handle(request).log.transactionIds).isNotEmpty() }"
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "HC-H03"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "HC-H03",
+        "kind": "link"
+      },
+      {
+        "hypothesis": "HC-H03",
+        "kind": "planning_progress",
+        "planning": "HC-H03-P1",
+        "effect": "completes"
+      }
+    ],
+    "acceptable": [
+      {
+        "hypothesis": "HC-H03",
+        "kind": "reassessment"
+      }
+    ]
+  }
+}

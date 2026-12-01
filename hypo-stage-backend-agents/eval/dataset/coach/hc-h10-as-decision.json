@@ -1,0 +1,21 @@
+{
+  "id": "hc-h10-as-decision",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H10 (Synchronous retry for transient consumer failures). Rewrite of HC-H10 into a decision; written for the evaluation.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "Consumers will use synchronous retry on the consumer thread for transient failures.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Interoperability",
+      "Performance"
+    ]
+  },
+  "expected": {
+    "classification": "decision",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

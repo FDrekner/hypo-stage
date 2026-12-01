@@ -1,0 +1,15 @@
+{
+  "id": "ps-h03-statement",
+  "feature": "coach",
+  "notes": "Source: Silva et al., TSE 2025, Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H03. Registered as a hypothesis by the team.",
+  "input": {
+    "statement": "It is possible to identify any inoperability in the subsystems and deal with it without user intervention.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "hypothesis"
+  }
+}

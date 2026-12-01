@@ -1,0 +1,18 @@
+{
+  "id": "hc-h09",
+  "feature": "planner",
+  "corpus": "hypostage-case-study",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H09 (DLT for audit vs. offset-based replay). Reference: the team's plans (hidden from the model).",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "hypothesis": "HC-H09"
+  },
+  "expected": {
+    "actionTypes": [
+      "Guideline",
+      "Experiment"
+    ]
+  }
+}

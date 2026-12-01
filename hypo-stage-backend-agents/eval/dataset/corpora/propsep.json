@@ -1,0 +1,598 @@
+{
+  "id": "propsep",
+  "description": "PropSEP, the budget proposal system of the São Paulo State Planning and Management Secretariat, built by Jetsoft (GeneXus, six 7-business-day sprints, May-August 2022). Ten architectural hypotheses. Seeded at sprint 1 (sprint 2 for H10), status Open, with the core technical plan elements.",
+  "sources": [
+    "K. Silva, J. Melegati, F. Silveira, X. Wang, M. Ferreira, E. Guerra. ArchHypo: Managing software architecture uncertainty using hypotheses engineering. IEEE Transactions on Software Engineering 51(2):430-448, 2025. doi:10.1109/TSE.2024.3520477",
+    "Supplementary material of the same article, Appendix III (Hypothesis from evaluation study), pp. 20-21"
+  ],
+  "repository": "eval/propsep",
+  "entityRefs": [
+    "component:default/propsep"
+  ],
+  "hypotheses": [
+    {
+      "key": "PS-H01",
+      "statement": "It is possible to process batches of 1Gb per minute using just one server.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Performance"
+      ],
+      "uncertainty": "High",
+      "impact": "High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H01-P1",
+          "actionType": "Analytics",
+          "description": "Use last year's data and the client's projection for the current year as a reference to measure how the database processes the data.",
+          "expectedOutcome": "Know whether one server processes the projected batches.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H01-P2",
+          "actionType": "Modularization",
+          "description": "Structure the application so the component that processes the data can be distributed later.",
+          "expectedOutcome": "Reduce the impact of a change if one server is not enough.",
+          "curation": {
+            "source": "Paper, Finding 4",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H01",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "High",
+            "Low"
+          ],
+          "impact": [
+            "High",
+            "Low"
+          ]
+        },
+        "outcome": "Confirmed in sprint 1 by the measurements; the impact-reducing action was considered unnecessary."
+      }
+    },
+    {
+      "key": "PS-H02",
+      "statement": "The components used in the system can be integrated with the government Single Sign-on protocol.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Security"
+      ],
+      "uncertainty": "High",
+      "impact": "Very High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H02-P1",
+          "actionType": "Spike",
+          "description": "Architectural spike exploring the integration of the platform's built-in components with the government single sign-on protocol.",
+          "expectedOutcome": "Know whether the built-in components are compatible with the protocol.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H02-P2",
+          "actionType": "Tracer Bullet",
+          "description": "Introduce the single sign-on integration in one system functionality.",
+          "expectedOutcome": "The integration working end to end in the application.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H02",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "impact": [
+            "Very High",
+            "High",
+            "Low"
+          ]
+        },
+        "outcome": "Postponed to mid-project, then accepted when the feature was integrated."
+      }
+    },
+    {
+      "key": "PS-H03",
+      "statement": "It is possible to identify any inoperability in the subsystems and deal with it without user intervention.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Reliability"
+      ],
+      "uncertainty": "Low",
+      "impact": "High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H03-P1",
+          "actionType": "Tracer Bullet",
+          "description": "Monitor the status of one external system and report problems automatically.",
+          "expectedOutcome": "A working monitoring structure that can be replicated for the other external systems.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H03-P2",
+          "actionType": "Other",
+          "description": "Build components that present each external system's availability and notify the responsible person when interoperability fails.",
+          "expectedOutcome": "Inoperability detected without relying on user reports.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true,
+            "originalType": "implementation of monitoring components"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H03",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "Low",
+            "Low",
+            "Low",
+            "Low"
+          ],
+          "impact": [
+            "High",
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        "remarks": "Table II says 'subsystems'; Appendix III says 'external systems'.",
+        "outcome": "Confirmed by the successful implementation."
+      }
+    },
+    {
+      "key": "PS-H04",
+      "statement": "The integrity of data obtained from external systems can be assessed to avoid inconsistencies.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Reliability"
+      ],
+      "uncertainty": "Medium",
+      "impact": "High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H04-P1",
+          "actionType": "Tracer Bullet",
+          "description": "A series of tracer bullets experimenting with approaches to verify the consistency of the processed data.",
+          "expectedOutcome": "An approach that detects inconsistent data when it is obtained.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H04-P2",
+          "actionType": "Analytics",
+          "description": "A service comparing the data successfully processed with the data received, with a user interface for the errors.",
+          "expectedOutcome": "Inconsistencies visible and monitored until the end of the project.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true,
+            "originalType": "analytics service"
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H04",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "Medium",
+            "Medium",
+            "Low",
+            "Low"
+          ],
+          "impact": [
+            "High",
+            "High",
+            "High",
+            "Low"
+          ]
+        },
+        "remarks": "The paper says H4 was dealt with only in the fifth iteration, but its Fig. 1 curve ends at S4.",
+        "outcome": "Solution in place; data monitored until the end. A post-release data-migration issue was traced to the sender's script, outside the system."
+      }
+    },
+    {
+      "key": "PS-H05",
+      "statement": "It is possible to maintain compatibility with both the old data format and the new one.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Flexibility"
+      ],
+      "uncertainty": "High",
+      "impact": "High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H05-P1",
+          "actionType": "Tracer Bullet",
+          "description": "Access the old tables and convert the data inside the application, implemented for part of the data.",
+          "expectedOutcome": "Confirm the conversion approach works before replicating it in other functionalities.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H05",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "High",
+            "Medium",
+            "Low",
+            "Low",
+            "Low",
+            "Low"
+          ],
+          "impact": [
+            "High",
+            "High",
+            "Medium",
+            "Medium",
+            "Medium",
+            "Low"
+          ]
+        },
+        "remarks": "Appendix III says the hypothesis was accepted, yet Fig. 1 tracks it until S6.",
+        "outcome": "Accepted; the structure was replicated in other functionalities."
+      }
+    },
+    {
+      "key": "PS-H06",
+      "statement": "With a short online training, a user of the old system will be capable of using the new one.",
+      "sourceType": "Requirements",
+      "qualityAttributes": [
+        "Usability"
+      ],
+      "uncertainty": "Low",
+      "impact": "Medium",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H06-P1",
+          "actionType": "Guideline",
+          "description": "Use components with a look and feel similar to the old system, keeping the same positions on the screen.",
+          "expectedOutcome": "Users recognize the new screens with little training.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H06-P2",
+          "actionType": "Experiment",
+          "description": "Validate the screen layout with real users before development.",
+          "expectedOutcome": "Early feedback on whether users can work with the new screens.",
+          "curation": {
+            "source": "Appendix III; the paper calls it a lightweight experiment",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H06-P3",
+          "actionType": "Spike",
+          "description": "Architectural spikes to add dynamic aids for filling fields and for searching the help content.",
+          "expectedOutcome": "Efficient ways to add help mechanisms to the system.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H06",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "Low",
+            "Low",
+            "Low",
+            "Low",
+            "Low",
+            "Low"
+          ],
+          "impact": [
+            "Medium",
+            "Medium",
+            "Medium",
+            "Medium",
+            "Medium",
+            "Low"
+          ]
+        },
+        "outcome": "Monitored; not considered accepted until the end of the project."
+      }
+    },
+    {
+      "key": "PS-H07",
+      "statement": "The core functionalities of the system will be in production on the target date.",
+      "sourceType": "Other",
+      "qualityAttributes": [],
+      "uncertainty": "Very High",
+      "impact": "Very High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H07-P1",
+          "actionType": "Analytics",
+          "description": "Use a productivity metric to measure how the team advances and estimate the delivery of all features.",
+          "expectedOutcome": "An evidence-based forecast of whether the target date will be met.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H07-P2",
+          "actionType": "Guideline",
+          "description": "Negotiate with the client to remove from scope the features not needed by the target date.",
+          "expectedOutcome": "A scope that fits the target date.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H07-P3",
+          "actionType": "Guideline",
+          "description": "Adopt technical practices that accelerate development in the platform, adjusting them based on the metric.",
+          "expectedOutcome": "Higher development speed.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H07",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "Very High",
+            "Very High",
+            "High",
+            "Medium",
+            "Medium",
+            "Low"
+          ],
+          "impact": [
+            "Very High",
+            "Very High",
+            "Very High",
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        "originalQualityAttributes": [
+          "Team Productivity"
+        ],
+        "outcome": "Monitored and handled until the end; delivered on the target date."
+      }
+    },
+    {
+      "key": "PS-H08",
+      "statement": "The core features of the system will not be unavailable after the system enters production because of critical bugs.",
+      "sourceType": "Other",
+      "qualityAttributes": [
+        "Reliability"
+      ],
+      "uncertainty": "Very High",
+      "impact": "Very High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H08-P1",
+          "actionType": "Guideline",
+          "description": "Develop automated tests and adopt TDD for the parts with more complex logic.",
+          "expectedOutcome": "Fewer critical defects in the core features.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        },
+        {
+          "key": "PS-H08-P2",
+          "actionType": "Analytics",
+          "description": "Run the tests in continuous integration and monitor the results throughout the project.",
+          "expectedOutcome": "Feedback to adjust the testing practices.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H08",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "Very High",
+            "Very High",
+            "High",
+            "Medium",
+            "Medium",
+            "Low"
+          ],
+          "impact": [
+            "Very High",
+            "Very High",
+            "Very High",
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        "outcome": "Monitored until the end; no critical post-release issue."
+      }
+    },
+    {
+      "key": "PS-H09",
+      "statement": "The client approval needed before implementing a solution will not become a productivity bottleneck.",
+      "sourceType": "Other",
+      "qualityAttributes": [],
+      "uncertainty": "Low",
+      "impact": "High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H09-P1",
+          "actionType": "Guideline",
+          "description": "Change the process: agree with the client that only critical changes to the architecture and functionalities need prior approval.",
+          "expectedOutcome": "More team autonomy without waiting for approvals.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H09",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 1,
+          "uncertainty": [
+            "Low",
+            "Low",
+            "Low",
+            "Low",
+            "Low",
+            "Low"
+          ],
+          "impact": [
+            "High",
+            "High",
+            "High",
+            "Medium",
+            "Medium",
+            "Low"
+          ]
+        },
+        "originalQualityAttributes": [
+          "Team Productivity"
+        ],
+        "outcome": "Possible interference on team performance monitored until the end."
+      }
+    },
+    {
+      "key": "PS-H10",
+      "statement": "It is possible to view and update data both from old and new format in the same user interface.",
+      "sourceType": "Solution",
+      "qualityAttributes": [
+        "Flexibility"
+      ],
+      "uncertainty": "High",
+      "impact": "High",
+      "status": "Open",
+      "notes": null,
+      "plans": [
+        {
+          "key": "PS-H10-P1",
+          "actionType": "Guideline",
+          "description": "Layered architecture guideline: user interface components rely on the model classes instead of connecting directly to the database; adherence checked in code reviews.",
+          "expectedOutcome": "Both data formats usable through the same interface.",
+          "curation": {
+            "source": "Appendix III",
+            "paraphrased": true
+          }
+        }
+      ],
+      "curation": {
+        "source": "Table II (statement, quality attribute); Fig. 1 (levels); Appendix III, H10",
+        "inferred": [
+          "sourceType",
+          "levels read from Fig. 1"
+        ],
+        "trajectory": {
+          "fromSprint": 2,
+          "uncertainty": [
+            "High",
+            "High",
+            "Medium",
+            "Low",
+            "Low"
+          ],
+          "impact": [
+            "High",
+            "High",
+            "Medium",
+            "Medium",
+            "Low"
+          ]
+        },
+        "remarks": "Added in the second iteration as a separate hypothesis from H5; seeded with its sprint 2 levels.",
+        "outcome": "Monitored through code reviews until the end."
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ps-h04-migration-inconsistency",
+  "feature": "issue",
+  "corpus": "propsep",
+  "notes": "Source: Silva et al., TSE 2025, Appendix III H04 (a post-release data-migration issue was traced to the sender's script, outside the system). The integrity check caught it, which supports the hypothesis. Synthetic input.",
+  "input": {
+    "events": [
+      {
+        "issue": {
+          "number": 88,
+          "title": "Import errors screen lists 312 processes with missing parties after migration batch",
+          "body": "Since the migration batch from the court system on Monday, the import errors screen shows 312 processes whose party records were not received. We checked: the sender's export script skipped the parties table. Our system flagged them correctly; nothing was imported half-way.",
+          "labels": [
+            "data"
+          ],
+          "createdAt": "2024-11-12T14:00:00Z"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "related": [
+      "PS-H04"
+    ],
+    "suggestions": [
+      {
+        "hypothesis": "PS-H04",
+        "kind": "link"
+      }
+    ],
+    "evidence": [
+      {
+        "hypothesis": "PS-H04",
+        "evidenceType": "supports"
+      }
+    ],
+    "classifications": {
+      "88": "bug"
+    }
+  }
+}

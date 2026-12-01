@@ -1,0 +1,18 @@
+{
+  "id": "example-pr-unrelated",
+  "feature": "pr",
+  "corpus": "example",
+  "example": true,
+  "notes": "Negative: a dependency bump touches no hypothesis.",
+  "input": {
+    "number": 42,
+    "merged": true,
+    "title": "Bump eslint to 9.12",
+    "body": null,
+    "files": [
+      { "filename": "package.json", "additions": 1, "deletions": 1, "patch": "-\"eslint\": \"9.11.0\"\n+\"eslint\": \"9.12.0\"" },
+      { "filename": "yarn.lock", "additions": 40, "deletions": 40, "patch": "+eslint 9.12" }
+    ]
+  },
+  "expected": { "related": [] }
+}

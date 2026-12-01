@@ -1,0 +1,21 @@
+{
+  "id": "hc-h12-as-other",
+  "feature": "coach",
+  "notes": "Source: Lima Neto, MSc thesis 2026, Appendix B.2, H12 (Error classification before retry). Rewrite of HC-H12 into a other; written for the evaluation.",
+  "patterns": [
+    "B1"
+  ],
+  "input": {
+    "statement": "Investigate error handling in Kafka consumers.",
+    "sourceType": "Solution",
+    "qualityAttributes": [
+      "Performance",
+      "Reliability"
+    ]
+  },
+  "expected": {
+    "classification": "other",
+    "verdict": "needs_work",
+    "falsifiable": false
+  }
+}

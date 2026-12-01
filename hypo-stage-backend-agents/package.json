@@ -38,6 +38,9 @@
     "build": "backstage-cli package build",
     "lint": "backstage-cli package lint",
     "test": "backstage-cli package test",
+    "eval": "node -r sucrase/register eval/run.ts",
+    "eval:analyze": "node -r sucrase/register eval/analyze.ts",
+    "eval:test": "backstage-cli package test --roots '<rootDir>/../eval' --watchAll=false",
     "clean": "backstage-cli package clean",
     "prepack": "backstage-cli package prepack",
     "postpack": "backstage-cli package postpack"
@@ -62,6 +65,7 @@
     "@ai-sdk/provider": "^3.0.17",
     "@backstage/backend-test-utils": "^1.4.0",
     "@backstage/cli": "^0.32.0",
+    "@backstage/config-loader": "^1.10.7",
     "@types/express": "^4.17.6",
     "@types/supertest": "^2.0.12",
     "better-sqlite3": "^12.0.0",
